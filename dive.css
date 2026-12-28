@@ -1,0 +1,419 @@
+/* The existing map keeps its layout unless the extra view switch is present. */
+#depth{display:none}
+#ocean nav:has(#mapMode:not([hidden])),
+#ocean.immersive nav{
+  display:flex;
+  align-items:center;
+  column-gap:clamp(6px,1.15vw,23px);
+}
+#ocean nav:has(#mapMode:not([hidden])) .progress,
+#ocean.immersive nav .progress{
+  display:inline-flex;
+  align-items:baseline;
+  margin-inline-start:auto;
+  white-space:nowrap;
+}
+#mapMode{white-space:nowrap}
+#mapMode:hover{border-color:var(--gold)}
+
+/* Use the original painted seabed under the transparent WebGL surface.
+   The darkening above it is separate so it can shade light particles, too. */
+#ocean.immersive{
+  --nav-top:max(1.7dvh,env(safe-area-inset-top) + 4px);
+  --nav-height:clamp(34px,4.9dvh,50px);
+  --action-height:clamp(38px,5.5dvh,54px);
+  --action-y:min(94%,100% - env(safe-area-inset-bottom) - var(--action-height) / 2 - 9px);
+  --strip-height:clamp(42px,6.3dvh,53px);
+  --strip-y:min(84.8%,var(--action-y) - (var(--action-height) + var(--strip-height)) / 2 - 10px);
+  --print-x:69%;
+  --print-y:37%;
+  --print-height:min(57.4vw,36.6dvh);
+  --print-width:calc(var(--print-height) * 27 / 43);
+  display:block;
+  position:relative;
+  width:100vw;
+  height:100vh;
+  height:100dvh;
+  min-height:0;
+  padding:0;
+  overflow:hidden;
+  touch-action:pinch-zoom;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+}
+#ocean.immersive::before{
+  mask-image:none;
+  background:var(--sea) center/100% 100% no-repeat;
+}
+#ocean.immersive #depth{
+  display:block;
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse 70% 59% at 50% 43%,var(--tint,transparent),transparent 100%);
+  transition:opacity .43s ease;
+}
+#ocean.immersive #depth canvas{display:block;width:100%;height:100%;background:transparent}
+#ocean.immersive::after{
+  z-index:1;
+  background:
+    linear-gradient(180deg,#00112f9c, #001c4545 16%,transparent 29% 52%,#00183960 63%,#031634a1 83%,#02112c73),
+    radial-gradient(ellipse 68% 20% at 50% 69%,#00153070,transparent);
+}
+
+/* Navigation and the two short lines above the dive. */
+#ocean.immersive nav{
+  position:absolute;
+  inset:var(--nav-top) 0 auto;
+  z-index:5;
+  height:var(--nav-height);
+  padding-inline:max(4vw,env(safe-area-inset-left)) max(4vw,env(safe-area-inset-right));
+  pointer-events:none;
+}
+#ocean.immersive nav :is(button,a){
+  height:100%;
+  pointer-events:auto;
+  white-space:nowrap;
+}
+#ocean.immersive header{
+  position:absolute;
+  z-index:3;
+  top:calc(var(--nav-top) + var(--nav-height) + 1.3dvh);
+  left:50%;
+  transform:translateX(-50%);
+  width:96%;
+  margin:0;
+  text-align:center;
+  text-shadow:0 2px 6px #00152c,0 0 16px #001839;
+}
+#ocean.immersive .eyebrow{display:none}
+#ocean.immersive #headline{
+  font:normal clamp(28px,min(10.7vw,5.3dvh),60px)/1.16 var(--serif);
+  letter-spacing:.13em;
+  padding-left:.13em;
+  margin:0 0 .65dvh;
+  text-shadow:0 2px 8px #001a3d,0 0 26px #2abacb66;
+}
+#ocean.immersive #help{
+  font-size:clamp(12px,min(3.7vw,1.84dvh),19px);
+  letter-spacing:.07em;
+  line-height:1.4;
+  color:#e1faff;
+}
+#ocean.immersive #help.warning{color:#fff1ac}
+
+/* The camera supplies CSS-pixel centres for the three real buttons. Override
+   the inline swimming transforms only while the flat route is out of view. */
+#ocean.immersive #field{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  aspect-ratio:auto;
+  margin:0;
+  z-index:2;
+  pointer-events:none;
+}
+#ocean.immersive #field button{pointer-events:auto}
+#ocean.immersive :is(#map,#clover,#stamp),
+#ocean.immersive .pearl:not(.diveTarget){display:none}
+#ocean.immersive #swim{
+  left:var(--dx,27%)!important;
+  top:var(--dy,48%)!important;
+  transform:translate(-50%,-50%)!important;
+  width:var(--dw,43vw);
+  height:auto;
+  aspect-ratio:220/180;
+  border-radius:50%;
+  filter:none;
+  transition:opacity .43s ease;
+}
+#ocean.immersive #swim img{
+  display:block;
+  width:100%;
+  height:100%;
+  animation:none;
+  transform:var(--glide,none);
+  filter:drop-shadow(0 2px 3px #0020476b) drop-shadow(0 0 6px #6eeeff84);
+  will-change:transform;
+}
+#ocean.immersive .pearl.diveTarget{
+  --diameter:var(--ps,42px);
+  left:var(--bx,26.7%)!important;
+  top:var(--by,29.5%)!important;
+  z-index:1;
+  width:calc(clamp(36px,6.6dvh,58px) + 22px);
+  height:auto;
+  aspect-ratio:1;
+  transform:translate(-50%,-50%);
+}
+#ocean.immersive .pearl.diveTarget span,
+#ocean.immersive .pearl.diveTarget::before,
+#ocean.immersive .pearl.diveTarget::after{
+  translate:calc(var(--px,0px) - var(--bx,0px)) calc(var(--py,0px) - var(--by,0px));
+}
+#ocean.immersive #beads .pearl.diveTarget span{
+  background:none;
+  border:none;
+  box-shadow:none;
+  transform:none;
+  width:var(--diameter);
+  font:700 clamp(16px,var(--diameter) * .46,30px)/1 Georgia,serif;
+  color:#513314;
+  text-shadow:0 1px 2px #fffbdc;
+}
+#ocean.immersive .pearl.diveTarget::before,
+#ocean.immersive .pearl.diveTarget::after{
+  content:"";
+  position:absolute;
+  width:calc(var(--diameter) + 7px);
+  height:calc(var(--diameter) + 7px);
+  border:1px solid #fff1b6cf;
+  border-radius:50%;
+  pointer-events:none;
+  box-shadow:0 0 10px #ffe9925e;
+  animation:none;
+}
+#ocean.immersive .pearl.diveTarget::after{animation:diveRipple 2.6s ease-out infinite}
+@keyframes diveRipple{
+  from{opacity:.8;transform:scale(.98)}
+  to{opacity:0;transform:scale(1.62)}
+}
+#ocean.immersive #memo,
+#ocean.immersive #photoStage{display:contents;touch-action:pinch-zoom}
+#ocean.immersive #snap{
+  position:absolute;
+  left:var(--sx,var(--print-x));
+  top:var(--sy,var(--print-y));
+  z-index:3;
+  width:var(--sw,var(--print-width));
+  height:var(--sh,var(--print-height));
+  min-width:0;
+  translate:-50% -50%;
+  transform:none;
+  padding:0;
+  box-shadow:none;
+  background:transparent;
+}
+#ocean.immersive #snap::after{display:none}
+#ocean.immersive #snap:hover:not(:focus-visible){outline:none}
+#ocean.immersive .turn{display:none}
+
+/* Keep the caption clear of both the moving print and the stamp strip. */
+#ocean.immersive #words{
+  position:absolute;
+  z-index:3;
+  top:60%;
+  left:50%;
+  transform:translateX(-50%);
+  text-align:center;
+  width:min(91%,610px);
+  max-width:none;
+  text-shadow:0 1px 5px #001532,0 2px 16px #001530;
+}
+#ocean.immersive #words h2{
+  font:normal clamp(20px,min(6.5vw,3.65dvh),40px)/1.2 var(--serif);
+  letter-spacing:.06em;
+}
+#ocean.immersive #chapter{font-size:.77em;padding-right:.56em;margin-right:.56em;color:#ffe59f}
+#ocean.immersive #copy{
+  max-width:24em;
+  font-size:clamp(13px,min(4.1vw,2dvh),22px);
+  line-height:1.57;
+  letter-spacing:.036em;
+  margin:clamp(4px,.9dvh,12px) auto 0;
+  text-wrap:balance;
+  color:#effeff;
+}
+#ocean.immersive #openPhoto{
+  margin:.4dvh auto 0;
+  height:clamp(29px,4.3dvh,47px);
+  min-height:0;
+  padding-inline:12px;
+  font-size:clamp(13px,min(3.8vw,1.82dvh),19px);
+  color:#ffedac;
+}
+#ocean.immersive #stampStrip{
+  position:absolute;
+  top:var(--strip-y);
+  left:50%;
+  translate:-50% -50%;
+  z-index:3;
+  width:min(90%,450px);
+  height:var(--strip-height);
+  max-width:none;
+  margin:0;
+}
+#ocean.immersive #actions{
+  position:absolute;
+  top:var(--action-y);
+  left:50%;
+  translate:-50% -50%;
+  z-index:4;
+  width:max-content;
+  max-width:96%;
+  height:var(--action-height);
+  gap:clamp(7px,2.8vw,18px);
+  margin:0;
+}
+#ocean.immersive #actions button{height:100%;letter-spacing:.055em}
+#ocean.immersive #jump{
+  color:#10324c;
+  background:linear-gradient(122deg,#fff3c6,#b3ffed);
+  border:0;
+  box-shadow:0 1px 12px #041b3477,0 0 25px #87ffe94a;
+}
+
+@media (max-width:469px){
+  #ocean nav:has(#mapMode:not([hidden])){
+    padding-inline:max(2.7vw,env(safe-area-inset-left)) max(2.7vw,env(safe-area-inset-right));
+    gap:clamp(4px,1.6vw,8px);
+  }
+  #ocean nav:has(#mapMode:not([hidden])) :is(button,a){
+    padding-inline:clamp(7px,2.55vw,12px);
+    font-size:clamp(12px,3.35vw,14px);
+    gap:4px;
+    white-space:nowrap;
+  }
+  #ocean nav:has(#mapMode:not([hidden])) svg{width:1.1em;height:1.1em}
+  #ocean nav:has(#mapMode:not([hidden])) .progress{font-size:14px;letter-spacing:.025em}
+  #ocean nav:has(#mapMode:not([hidden])) #total{font-size:1.36em}
+  #ocean nav:has(#mapMode:not([hidden])) i{margin:0 4px;font-size:12px}
+  #ocean.immersive #actions button{padding-inline:1.2em;font-size:clamp(12px,3.7vw,15px)}
+}
+@media (max-width:354px){
+  #mapMode svg{display:none}
+  #ocean.immersive #actions button{padding-inline:.95em}
+}
+@media (aspect-ratio < 11/10) and (min-height:740px) and (max-aspect-ratio:2/3){
+  #ocean.immersive .eyebrow{display:flex;margin:0 0 .64dvh}
+}
+@media (aspect-ratio < 11/10) and (max-height:630px){
+  #ocean.immersive{--nav-top:max(6px,env(safe-area-inset-top))}
+  #ocean.immersive header{top:calc(var(--nav-top) + var(--nav-height) + 5px)}
+  #ocean.immersive #headline{margin-bottom:2px}
+  #ocean.immersive #copy{line-height:1.43;letter-spacing:.02em}
+  #ocean.immersive #openPhoto{height:26px;margin-top:1px}
+}
+
+@media (min-aspect-ratio:11/10){
+  #ocean.immersive{
+    --nav-top:max(3.8dvh,env(safe-area-inset-top) + 6px);
+    --nav-height:clamp(34px,5.15dvh,53px);
+    --print-y:39.5%;
+    --print-height:39.3dvh;
+    --turn:clamp(34px,5.65dvh,58px);
+    --action-height:clamp(35px,5.75dvh,60px);
+    --action-y:86%;
+    --strip-y:79%;
+  }
+  #ocean.immersive::before{background-image:url(assets/sea-wide.webp)}
+  #ocean.immersive::after{
+    background:
+      linear-gradient(180deg,#00133087,transparent 24% 56%,#01132d52 82%,#02142c80),
+      radial-gradient(ellipse 30% 19% at 69% 73%,#001535a1,transparent);
+  }
+  #ocean.immersive header{top:max(2.8dvh,env(safe-area-inset-top));width:51%}
+  #ocean.immersive #headline{font-size:clamp(25px,min(4.6vw,5.8dvh),76px)}
+  #ocean.immersive #help{font-size:clamp(12px,min(1.64vw,1.88dvh),21px)}
+  #ocean.immersive #swim{top:var(--dy,52%)!important;width:var(--dw,42dvh)}
+  #ocean.immersive .pearl.diveTarget{left:var(--bx,39.5%)!important;top:var(--by,35%)!important}
+  #ocean.immersive #words{
+    left:var(--print-x);
+    top:62%;
+    width:min(51vw,57dvh,655px);
+  }
+  #ocean.immersive #copy{font-size:clamp(13px,2dvh,22px)}
+  #ocean.immersive #openPhoto{font-size:clamp(13px,1.83dvh,19px)}
+  #ocean.immersive #stampStrip{
+    left:27.5%;
+    width:min(39vw,53dvh,478px);
+  }
+  #ocean.immersive #actions{left:var(--print-x);gap:clamp(8px,1.3vw,19px);max-width:58vw}
+  #ocean.immersive .turn{
+    display:grid;
+    place-items:center;
+    position:absolute;
+    --offset:calc(var(--sw,var(--print-width)) / 2 + var(--turn) / 2 + 2.4dvh);
+    top:var(--sy,var(--print-y));
+    right:auto;
+    width:var(--turn);
+    height:var(--turn);
+    transform:translate(-50%,-50%);
+    z-index:4;
+  }
+  #ocean.immersive #older{left:calc(var(--sx,var(--print-x)) - var(--offset))}
+  #ocean.immersive #newer{left:calc(var(--sx,var(--print-x)) + var(--offset))}
+}
+@media (min-aspect-ratio:11/10) and (min-height:660px) and (min-width:880px){
+  #ocean.immersive .eyebrow{display:flex;margin-bottom:.55dvh}
+}
+@media (min-aspect-ratio:11/10) and (max-width:859px),
+       (min-aspect-ratio:11/10) and (max-height:645px){
+  #ocean.immersive{--nav-top:max(2.5dvh,env(safe-area-inset-top));--action-y:88.5%;--strip-height:39px}
+  #ocean nav:has(#mapMode:not([hidden])),#ocean.immersive nav{
+    gap:6px;
+    padding-inline:max(2.5vw,env(safe-area-inset-left)) max(2.5vw,env(safe-area-inset-right));
+  }
+  #ocean nav:has(#mapMode:not([hidden])) :is(button,a),#ocean.immersive nav :is(button,a){
+    padding-inline:9px;
+    font-size:12px;
+    white-space:nowrap;
+    gap:4px;
+  }
+  #ocean nav:has(#mapMode:not([hidden])) .progress,#ocean.immersive .progress{font-size:13px}
+  #ocean nav:has(#mapMode:not([hidden])) .progress::before,#ocean.immersive .progress::before{display:none}
+  #ocean nav:has(#mapMode:not([hidden])) .progress i,#ocean.immersive .progress i{margin-inline:3px}
+  #ocean.immersive #words{top:61%;width:min(54vw,435px)}
+  #ocean.immersive #words h2{font-size:clamp(17px,3.65dvh,23px)}
+  #ocean.immersive #copy{margin-top:4px;font-size:clamp(12px,2.6dvh,14px);line-height:1.42}
+  #ocean.immersive #openPhoto{margin-top:1px;height:26px;font-size:12px}
+  #ocean.immersive #stampStrip{width:min(42vw,355px)}
+  #ocean.immersive #actions button{font-size:clamp(12px,2.55dvh,14px);min-width:0;padding-inline:.95em}
+}
+@media (min-aspect-ratio:11/10) and (max-width:629px){
+  #ocean nav:has(#mapMode:not([hidden])) svg{display:none}
+  #ocean.immersive .turn,#ocean.immersive #stampStrip .stCount{display:none}
+  #ocean.immersive #stampStrip .stTitle{font-size:10px}
+  #ocean.immersive #actions button{padding-inline:.7em;letter-spacing:0}
+}
+@media (min-aspect-ratio:11/10) and (max-height:440px){
+  #ocean.immersive{--action-y:min(91%,100% - env(safe-area-inset-bottom) - 19px);--action-height:32px}
+  #ocean.immersive #headline{font-size:clamp(20px,6.5dvh,27px);margin-bottom:1px}
+  #ocean.immersive #words{top:60%}
+  #ocean.immersive #words h2{font-size:16px}
+  #ocean.immersive #copy{line-height:1.32;margin-top:2px;letter-spacing:.012em}
+  #ocean.immersive #openPhoto{height:23px;margin:0}
+}
+
+#ocean.immersive :is(#snap,#words,#help,.pearl,.turn){
+  transition:opacity .24s ease,visibility 0s;
+}
+#ocean.immersive.inFlight :is(#snap,#words,#help,.pearl,.turn){
+  opacity:0;
+  pointer-events:none;
+  visibility:hidden;
+  transition-delay:0s,.24s;
+}
+#ocean.immersive.pulling :is(#depth,#swim){opacity:0;pointer-events:none}
+#ocean.immersive::before{
+  transform:translate(var(--sway,0),var(--heave,0)) scale(var(--zoom,1.12)) rotate(var(--roll,0deg));
+  will-change:transform;
+}
+#ocean.immersive.returning :is(#snap,#words,.turn,#actions){
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .36s,visibility 0s .36s;
+}
+#ocean.immersive.pulling #depth{transition-duration:.54s}
+#ocean.immersive .pearl.diveTarget{transition-property:opacity,visibility}
+#ocean.done.revealing #field{animation:constellation 1s cubic-bezier(.18,.72,.26,1) both}
+#ocean.done.revealing :is(header,#memo,#actions,#stampStrip){animation:appearAfterDive .59s .19s ease both}
+@keyframes constellation{
+ from{opacity:0;filter:blur(6px) brightness(2);scale:.48}
+ to{opacity:1;filter:none;scale:1}
+}
+@keyframes appearAfterDive{from{opacity:0}to{opacity:1}}

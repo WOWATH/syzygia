@@ -1,0 +1,30 @@
+.pictureCard{width:min(78vw,43dvh,345px);border:0;padding:10px 10px 22px;background:#fffcf3;color:#154361;border-radius:4px;box-shadow:2px 15px 42px #0004;text-align:center;font:18px/1.5 'STKaiti','Kaiti SC',KaiTi,'Songti SC',serif;max-height:90dvh}
+.pictureCard::backdrop{background:#061a38b5;backdrop-filter:blur(7px)}
+.pictureCard button{position:absolute;right:16px;top:16px;width:36px;height:36px;background:#fffcf4dd;color:#174360;font:24px/1 Arial;border-radius:50%}
+.pictureCard img{display:block}
+.pictureCard #pictureName{margin:13px auto 3px;font-weight:bold;font-size:clamp(20px,3dvh,26px)}
+.pictureCard .sceneNote{margin:0 10px;font-size:16px}
+.loveBub{position:fixed;z-index:20;pointer-events:none;color:#ff8d99;font:18px/1 sans-serif;filter:drop-shadow(0 0 3px #ffffeb);text-shadow:0 1px #fff}
+.loveBub:empty{width:9px;height:9px;border-radius:50%;border:1px solid #edffff;background:radial-gradient(at 30% 18%,#fff,#5ddff951 43%)}
+.loveBub:nth-child(2n):empty{width:15px;height:15px}
+@media(prefers-reduced-motion:no-preference){.pictureCard[open],#letter[open]{animation:cardUp .35s ease-out both}@keyframes cardUp{from{opacity:0;transform:translateY(15px) rotate(-4deg) scale(.93)}}}
+.pictureCard{--art-h:min(62.3dvh - 28px,623px);width:min(88vw,44dvh,460px,var(--art-h) * var(--art-ratio) + 20px);padding-bottom:14px}
+.pictureCard.widePrint{--art-h:min(55dvh - 14px,424px);width:min(94vw,78dvh,620px,var(--art-h) * var(--art-ratio) + 20px)}
+.pictureCard .artScroller{width:100%;aspect-ratio:var(--art-ratio);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.pictureCard img{aspect-ratio:auto;cursor:zoom-in;width:100%;height:100%;object-fit:contain;background:#fffdf4}
+.pictureCard.zoomed img{width:195%;height:195%;cursor:zoom-out}
+.pictureCard .enlarge{position:static;display:inline-flex;font:14px/1.3 sans-serif;width:auto;margin:8px auto 0;color:#fff;background:#175e70;padding:0 18px;border-radius:26px}
+.pictureCard #pictureName{margin:9px auto 3px}
+.pictureCard .sceneNote{font-size:clamp(14px,2.2dvh,17px)}
+@media(max-height:655px){.pictureCard:not(.widePrint){--art-h:calc(56.667dvh - 28px);width:min(86vw,40dvh,var(--art-h) * var(--art-ratio) + 20px)}.pictureCard #pictureName{font-size:16px}.pictureCard .sceneNote{font-size:13px}}
+@media(min-width:470px) and (min-aspect-ratio:11/10) and (max-height:590px){
+ .pictureCard[open]{
+  display:grid;grid-template-columns:52% minmax(0,1fr);grid-template-rows:1fr auto 1fr;
+  gap:4px 8px;align-items:center;width:min(93vw,107dvh,620px);padding:12px
+ }
+ .pictureCard[open].widePrint{grid-template-columns:58% minmax(0,1fr);width:min(93vw,188dvh,805px)}
+ .pictureCard .artScroller{grid-area:1/1/4/2;min-height:0;justify-self:center;width:min(100%,(79dvh - 20px) * var(--art-ratio))}
+ .pictureCard #pictureName{align-self:end;font-size:clamp(16px,4.75dvh,22px);margin:28px auto 0}
+ .pictureCard .enlarge{align-self:start;align-items:center;justify-content:center}
+ .pictureCard button:first-child{top:3px;right:3px}
+}

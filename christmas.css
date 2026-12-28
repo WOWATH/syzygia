@@ -1,0 +1,175 @@
+#xmas {
+  --pad: max(12px, env(safe-area-inset-top), env(safe-area-inset-bottom));
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  padding: var(--pad) 0;
+  border: 0;
+  color: #fffdf3;
+  background: radial-gradient(ellipse 55% 47% at 50% 51%, #52c8e251, transparent),
+              linear-gradient(180deg, #123d62a6, #03153590);
+  text-align: center;
+  overscroll-behavior: contain;
+}
+#xmas[open] {display: flex}
+#xmas::backdrop {background:#00132cc9; backdrop-filter:blur(12px)}
+#xmas .post {
+  --width: min(86vw, 440px, max(142px, (100dvh - 235px - 2 * var(--pad)) * .88));
+  margin: auto;
+  display: grid;
+  justify-items: center;
+  position: relative;
+  gap: clamp(8px, 1.9dvh, 24px);
+}
+#xmas button {background:none; border:none; padding:0; color:inherit; cursor:pointer}
+#xmas button:focus-visible {outline:2px solid #ffebae; outline-offset:4px}
+#xmas [hidden] {display:none!important}
+#xmas .greeting {text-shadow:0 2px 12px #021939}
+#xmas .occasion {
+  display:flex;
+  white-space:nowrap;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  font:italic clamp(17px, 2.4dvh, 23px)/1.3 Georgia, serif;
+  color:#ffe5a3;
+  letter-spacing:.04em;
+  margin-bottom:9px;
+}
+#xmas .occasion::before,#xmas .occasion::after {
+  content:""; width:34px; height:1px; background:linear-gradient(90deg, transparent, #ffe5a3)
+}
+#xmas .occasion::after {transform:rotate(180deg)}
+#xmas h2 {
+  margin:0;
+  font:normal clamp(20px, min(6.65vw, 3.5dvh), 32px)/1.45 var(--serif, KaiTi, serif);
+  letter-spacing:.055em;
+}
+#xmas #xmasPhoto {display:grid; justify-items:center; gap:0}
+#xmas .sleeve {
+  display:block;
+  position:relative;
+  width:var(--width);
+  aspect-ratio:1/1.14;
+  filter:drop-shadow(0 10px 20px #0015358c);
+}
+#xmas .sleeve svg {position:absolute; width:100%; bottom:5%; left:0; pointer-events:none}
+#xmas .sleeve img {
+  display:block;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  transform:translateY(8%) rotate(-5deg) scale(.62);
+  filter:drop-shadow(0 2px 4px #03214270);
+}
+#xmas .magnify {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  color:#dafffc;
+  font-size:14px;
+  height:36px;
+  visibility:hidden;
+}
+#xmas .magnify svg, #xmas .action svg {
+  width:17px;
+  height:17px;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+#xmas .action {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:46px;
+  gap:7px;
+  min-width:164px;
+  padding:0 26px;
+  color:#113957;
+  font-size:16px;
+  font-weight:500;
+  letter-spacing:.08em;
+  border-radius:32px;
+  background:linear-gradient(125deg, #fff1c2, #b2fff0);
+  box-shadow:0 0 23px #85f3ea45;
+}
+#xmas .action:hover {box-shadow:0 0 26px #9cfdef80}
+#xmas #xmasClose {
+  display:grid;
+  place-content:center;
+  position:absolute;
+  top:max(6px, env(safe-area-inset-top));
+  right:max(6px, env(safe-area-inset-right));
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  font:26px/1 Arial, sans-serif;
+}
+#xmas #xmasClose:hover {background:#ffffff18}
+#xmas .snow {position:absolute; inset:0; pointer-events:none; overflow:hidden}
+#xmas .snow i {
+  position:absolute;
+  top:var(--y);
+  width:var(--size);
+  height:var(--size);
+  border-radius:50%;
+  color:#e7ffff;
+  opacity:.52;
+  font:16px/1 "Segoe UI Symbol", sans-serif;
+  text-shadow:0 0 7px #aff;
+}
+#xmas .snow i:empty {background:currentColor; box-shadow:0 0 7px #aff}
+#xmas[data-opened] .sleeve svg {opacity:0}
+#xmas[data-opened] .sleeve img {transform:none}
+#xmas[data-opened] #xmasPhoto {cursor:zoom-in}
+#xmas[data-opened] .magnify {visibility:visible}
+#xmas[data-zoom] {background:#00152cfa}
+#xmas[data-zoom] .post {position:static}
+#xmas[data-zoom] .greeting, #xmas[data-zoom] .magnify, #xmas[data-zoom] .action, #xmas[data-zoom] .snow {display:none}
+#xmas[data-zoom] #xmasPhoto {cursor:zoom-out; touch-action:auto}
+#xmas[data-zoom] .sleeve {width:96vw; height:calc(100dvh - 2 * var(--pad) - 62px)}
+#xmas[data-zoom] .sleeve img {animation:none}
+@media (max-height:510px) and (orientation:landscape) {
+  #xmas:not([data-zoom]) .post {
+    --width:min(44vw, (100dvh - 2 * var(--pad) - 42px) * .87);
+    grid-template-columns:var(--width) 45vw;
+    grid-template-rows:1fr 1fr;
+  }
+  #xmas .greeting {grid-column:2; align-self:end}
+  #xmas h2 {font-size:clamp(15px, 3.2vw, 23px)}
+  #xmas .occasion {font-size:16px}
+  #xmas .occasion::before, #xmas .occasion::after {width:8%}
+  #xmas .action {min-width:0; padding:0 14px; align-self:start; margin-top:8px; font-size:14px}
+  #xmas:not([data-zoom]) #xmasPhoto {grid-column:1; grid-row:1 / 3}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #xmas[open] .snow i {top:-20px; animation-name:xmSnow; animation-iteration-count:infinite; animation-timing-function:linear}
+  #xmas:not([data-opened]) .sleeve {animation:xmFloat 3.8s ease-in-out infinite}
+  #xmas[data-opening] .sleeve svg {animation:xmDrop .78s ease-in backwards}
+  #xmas[data-opening] .sleeve img {animation:xmLift .94s ease-in-out backwards}
+  #xmas[data-opening] .magnify {animation:xmShow .35s .58s backwards}
+}
+@keyframes xmSnow {
+  0% {transform:translate(8px, 0)}
+  50% {transform:translate(-12px, 54dvh) rotate(52deg)}
+  100% {transform:translate(16px, 110dvh) rotate(94deg)}
+}
+@keyframes xmFloat {50% {transform:translateY(-5px)}}
+@keyframes xmDrop {from {opacity:1} to {transform:translateY(17%); opacity:0}}
+@keyframes xmLift {
+  0% {transform:translateY(8%) rotate(-5deg) scale(.62)}
+  48% {transform:translateY(-14%) rotate(3deg) scale(.72)}
+  100% {transform:none}
+}
+@keyframes xmShow {from {opacity:0}}

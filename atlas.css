@@ -1,0 +1,252 @@
+#ocean .atlasHeading {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  column-gap:clamp(6px,1.05vw,18px);
+}
+#ocean:not(.done) .atlasHeading #headline {margin-inline:0;white-space:nowrap}
+#ocean:not(.done) .atlasHeading.atNarrow #headline {font-size:var(--at-fit)}
+#ocean.done .atlasHeading {display:contents}
+#ocean.done #atlasBtn, #atlasBtn[hidden] {display:none}
+#ocean:is(.returning,.seeking) #atlasBtn {visibility:hidden}
+#atlasBtn {
+  display:inline-grid;
+  place-items:center;
+  position:relative;
+  width:clamp(32px,4.85dvh,51px);
+  aspect-ratio:1;
+  flex:none;
+  margin:0;
+  padding:0;
+  background:none;
+  border:none;
+  border-radius:50%;
+  cursor:pointer;
+  pointer-events:auto;
+  touch-action:manipulation;
+  box-shadow:0 2px 8px #001535b8,0 0 15px #7cffff40;
+}
+#atlasBtn::after {content:"";position:absolute;inset:-4px;border-radius:50%}
+#atlasBtn svg {display:block;width:100%;height:100%}
+#atlasBtn:focus-visible {outline:2px solid #ffe6a2;outline-offset:3px}
+@media (min-aspect-ratio:11/10) and (max-height:540px) {
+  #atlasBtn {width:clamp(24px,7dvh,32px)}
+}
+
+/* A lightly ruled travel notebook, with the landscape as the largest element of each print. */
+#atlas {
+  --at-ink:#123c50;
+  --at-sea:#116568;
+  --at-serif:var(--serif,'Kaiti SC',STKaiti,KaiTi,'Songti SC',serif);
+  --at-pad:clamp(13px,2vw,28px);
+  --at-gap:clamp(10px,1.3vw,18px);
+  --at-rule:#4479850d;
+  position:fixed;
+  inset:0;
+  width:min(94vw,1250px);
+  max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 14px);
+  max-height:93vh;
+  max-height:min(93dvh,calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 14px));
+  margin:auto;
+  padding:0;
+  overflow:hidden;
+  overscroll-behavior:contain;
+  color-scheme:light;
+  color:var(--at-ink);
+  font:15px/1.4 system-ui,'PingFang SC','Microsoft YaHei',sans-serif;
+  text-shadow:none;
+  border:1px solid #f7f4dd;
+  border-radius:15px;
+  background:
+    linear-gradient(var(--at-rule) 1px,transparent 1px) center / 22px 22px,
+    linear-gradient(90deg,var(--at-rule) 1px,transparent 1px) center / 22px 22px,
+    radial-gradient(ellipse at 90% 0,#b5e2d86b,transparent 55%),
+    linear-gradient(133deg,#fff9e8,#f7f6ea 53%,#f9f4e6);
+  box-shadow:0 20px 78px #000b22a1,inset 0 0 24px #bcab772b;
+}
+#atlas, #atlas * {box-sizing:border-box}
+#atlas[open] {display:grid;grid-template-rows:auto minmax(0,1fr)}
+#atlas::backdrop {background:#011934bf;backdrop-filter:blur(9px)}
+#atlas button {
+  margin:0;
+  padding:0;
+  color:inherit;
+  text-align:inherit;
+  font:inherit;
+  text-shadow:none;
+  appearance:none;
+  border:none;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+#atlas button:focus-visible, #atlas .atView:focus-visible {
+  outline:3px solid #00777c;
+  outline-offset:3px;
+}
+#atlas .atView:focus-visible {outline-offset:-4px}
+#atlas .atHead {
+  display:flex;
+  align-items:center;
+  gap:clamp(14px,2vw,32px);
+  margin-inline:var(--at-pad);
+  padding:clamp(12px,1.9dvh,22px) 0;
+  border-bottom:1px dashed #3266786e;
+}
+#atlas #atlasTitle {
+  display:flex;
+  align-items:center;
+  gap:.36em;
+  margin:0;
+  white-space:nowrap;
+  font:normal clamp(25px,3.8dvh,39px)/1.2 var(--at-serif);
+  letter-spacing:.1em;
+}
+#atlas #atlasTitle svg {width:1.16em;height:1.16em;transform:rotate(-12deg)}
+#atlas #atlasHint {
+  margin:0 0 0 auto;
+  color:#385f66;
+  font-size:clamp(13px,1.12vw,16px);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+#atlas .atClose {
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:#fffdf382;
+  border:1px solid #28526163;
+}
+#atlas .atClose svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+#atlas .atView {
+  min-height:0;
+  padding:var(--at-gap) var(--at-pad) var(--at-pad);
+  overflow:auto;
+  overscroll-behavior:contain;
+  touch-action:pan-y pinch-zoom;
+  scroll-padding:var(--at-gap) 0;
+  scrollbar-width:thin;
+  scrollbar-color:#33768280 transparent;
+}
+#atlas ol {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:var(--at-gap);
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+#atlas li {min-width:0}
+#atlas button[data-stop] {
+  display:block;
+  width:100%;
+  padding:clamp(4px,.48vw,7px) clamp(4px,.48vw,7px) 0;
+  border-radius:3px;
+  background:#fffdf6;
+  box-shadow:0 1px 1px #5f4c3726,0 3px 7px #1536581b,inset 0 0 0 1px #5b5b421a;
+  user-select:none;
+}
+#atlas .atWindow {
+  position:relative;
+  display:block;
+  aspect-ratio:1.76;
+  overflow:hidden;
+  border-radius:1px;
+  background:#b4d7db;
+}
+#atlas .atWindow img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  pointer-events:none;
+  -webkit-user-drag:none;
+}
+#atlas .atMark {
+  position:absolute;
+  top:6px;
+  right:6px;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:3px;
+  min-width:24px;
+  height:24px;
+  color:#fffff2;
+  background:#08263fc4;
+  border:1px solid #f4f7eb80;
+  border-radius:20px;
+  box-shadow:0 1px 4px #001b3640;
+  white-space:nowrap;
+  font:500 12px/1 system-ui,'PingFang SC','Microsoft YaHei',sans-serif;
+}
+#atlas .atMark svg {width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+#atlas .atCaption {
+  display:flex;
+  align-items:center;
+  gap:clamp(6px,.65vw,10px);
+  min-height:clamp(33px,4.4dvh,46px);
+  padding:4px clamp(3px,.5vw,8px);
+  font-size:clamp(14px,1.22vw,18px);
+  line-height:1.25;
+}
+#atlas .atNumber {
+  flex:none;
+  padding-right:clamp(6px,.64vw,10px);
+  border-right:1px solid #d7cfb9;
+  color:#876323;
+  font:1.07em/1 Georgia,serif;
+  letter-spacing:.02em;
+}
+#atlas [data-stop="0"] .atNumber {font:normal .85em/1.2 var(--at-serif)}
+#atlas .atName {text-align:left}
+#atlas [data-state="visited"] .atMark {background:#0b5754dc}
+#atlas [data-state="current"] .atMark, #atlas [data-state="next"] .atMark {padding:0 8px 0 5px}
+#atlas [data-state="current"] .atMark {color:#513607;background:#ffe2a0}
+#atlas [data-state="next"] .atMark {background:#065855}
+#atlas button[data-state="current"] {box-shadow:0 0 0 2px #bf8933,0 3px 9px #78501e41}
+#atlas button[data-state="next"] {box-shadow:0 0 0 2px #23777a,0 3px 9px #15365829}
+#atlas button:disabled {cursor:default;color:#3e5662;opacity:1;-webkit-text-fill-color:currentColor}
+#atlas button:disabled img {filter:saturate(.8)}
+@media (min-width:890px) and (min-aspect-ratio:11/10) {
+  #atlas {width:min(94vw,1250px,max(890px,143dvh))}
+}
+@media (max-width:889px) {#atlas ol {grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:599px) {
+  #atlas {--at-pad:12px;--at-gap:11px;border-radius:12px}
+  #atlas ol {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #atlas .atHead {display:grid;grid-template-columns:1fr auto;gap:6px 2px}
+  #atlas .atClose {grid-area:1/2/3/3}
+  #atlas #atlasTitle {font-size:25px}
+  #atlas #atlasHint {margin:0;font-size:clamp(12px,3.15vw,14px)}
+  #atlas .atCaption {font-size:clamp(12px,3.6vw,15px);gap:5px;padding-inline:2px}
+  #atlas .atNumber {padding-right:5px}
+  #atlas .atMark {min-width:21px;height:21px;top:4px;right:4px}
+  #atlas .atMark svg {width:13px;height:13px}
+  #atlas .atWindow {aspect-ratio:1.52}
+}
+@media (max-height:485px) {
+  #atlas {--at-gap:10px;--at-pad:12px}
+  #atlas .atHead {padding:6px 0}
+  #atlas #atlasTitle {font-size:22px}
+  #atlas .atClose {width:35px;height:35px}
+  #atlas .atCaption {min-height:30px;font-size:13px}
+}
+@media (max-height:485px) and (min-width:495px) {
+  #atlas .atHead {display:flex;gap:12px}
+  #atlas #atlasHint {font-size:12px;margin-left:auto}
+  #atlas ol {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #atlas .atWindow {aspect-ratio:1.78}
+}
+@media (hover:hover) {
+  #atlas .atClose:hover {background:#fffdf6;border-color:var(--at-sea)}
+  #atlas button[data-stop]:enabled:hover {box-shadow:0 0 0 2px #277979,0 5px 15px #27585d45}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #atlasBtn svg, #atlas button[data-stop]:enabled img {transition:transform .28s ease}
+  #atlasBtn:hover svg {transform:rotate(19deg)}
+  #atlas button[data-stop]:enabled:hover img {transform:scale(1.04)}
+}

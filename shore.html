@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffe4c6">
+<meta name="description" content="初见那张拍立得的角落有一枚棕色的小爪印。拆开海边的信，带上小海豚，沿着十一张拍立得游回那一天。">
+<title>初见 · 写给蓝海的第一封信</title>
+<link rel="icon" href="assets/first.svg" type="image/svg+xml">
+<link rel="stylesheet" href="shore.css?v=6">
+<link rel="stylesheet" href="postcard.css?v=4">
+<link rel="stylesheet" href="stamps.css?v=6">
+<script defer src="copy.js"></script>
+<script src="postcard.js?v=3" defer></script>
+<script src="stamps.js?v=6" defer></script>
+<script src="shore.js?v=6" defer></script>
+<link rel="stylesheet" href="sound.css">
+<script src="sound.js" defer></script>
+<link rel="stylesheet" href="music.css">
+<script defer src="music.js"></script>
+</head>
+<body>
+<main id="shore" data-view="arrival">
+ <div id="sunbeam" aria-hidden="true"></div>
+ <nav>
+  <button id="again" type="button" hidden>
+   <svg viewBox="0 0 24 24"><path d="M9 5l-7 7 7 7M2 12h18"/></svg>信封
+  </button>
+  <a id="fast" href="route.html">深海回游 <svg viewBox="0 0 24 24"><path d="M14 5l7 7-7 7M2 12h19"/></svg></a>
+ </nav>
+ <header>
+   <p>给蓝海的深海回信</p>
+   <h1 id="title">初见</h1>
+   <svg class="wave" viewBox="0 0 108 10" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M2 5 Q8 0 15 5 T28 5 T41 5 M67 5 Q73 0 80 5 T93 5 T106 5"/><path d="M54 0 Q55 4 59 5 Q55 6 54 10 Q53 6 49 5 Q53 4 54 0" fill="currentColor"/></svg>
+ </header>
+ <section class="post-office">
+  <button type="button" id="mail" aria-label="拆开写给蓝海的信">
+   <span class="back"></span>
+   <img src="assets/dolphin.svg" alt="" class="courier">
+   <span class="insert">
+    <span class="date">致　蓝海</span>
+    <span class="hand">还记得第一张吗？</span>
+    <span class="ink"></span>
+   </span>
+   <span class="snapshot"><img src="assets/first.webp" alt="第一张拍立得"><em>初 见</em></span>
+   <span class="flap flap-l"></span><span class="flap flap-r"></span><span class="flap flap-b"></span>
+   <span id="seal" class="seal">
+    <svg viewBox="0 0 54 54" aria-hidden="true"><path d="M27 42C17 35 8 31 9 21C10 10 23 11 27 19 C31 11 44 10 45 21C46 31 35 37 27 42Z" fill="#ffe9c5"/><path d="M14 22q1-5 6-5" stroke="#fff" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg>
+   </span>
+   <span class="edge"></span>
+  </button>
+  <article id="page" hidden>
+   <div id="portraits">
+     <figure id="portrait" class="print"><img id="drawing" src="assets/first.webp" alt="棕色小爪印"><figcaption id="tag">第一张</figcaption></figure>
+     <figure id="other" class="print"><img id="partner" src="assets/gift.svg" alt=""><figcaption id="otherTag"></figcaption></figure>
+     <figure id="tomorrow" class="print" hidden><div class="futureScene"><img src="assets/dolphin.svg" alt="等下一次见面的海豚"></div><figcaption>第十二张</figcaption></figure>
+     <button id="medalButton" type="button" hidden aria-label="回看成就纪念章"><img src="assets/medal.svg" alt="海豚纪念章"></button>
+   </div>
+   <div class="letter">
+    <div class="stationery" aria-hidden="true"></div>
+    <p id="line1"></p><p id="line2"></p>
+    <div id="giftMount" hidden></div>
+    <button id="original" type="button" hidden>看当时的照片</button>
+   </div>
+  </article>
+ </section>
+ <footer>
+  <p id="hint" aria-live="polite">小海豚捎来了一封信。</p>
+  <button type="button" id="open" class="primary">拆开信封 <svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></button>
+  <a href="route.html#gift" class="primary" id="take" hidden>带它去深海 <svg viewBox="0 0 24 24"><path d="M14 5l7 7-7 7M2 12h19"/></svg></a>
+ </footer>
+</main>
+</body>
+</html>

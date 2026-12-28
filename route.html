@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#082556">
+<meta name="description" content="沿着十一张拍立得的时间顺序，点亮十一颗珍珠。小海豚会把初见时那枚棕色爪印，送到第八张照片的右下角。">
+<title>深海回游 · 给蓝海的回信</title>
+<link rel="icon" href="assets/gift.svg" type="image/svg+xml">
+<link rel="stylesheet" href="route.css?v=6">
+<link rel="stylesheet" href="postcard.css?v=4">
+<link rel="stylesheet" href="christmas.css"><link rel="stylesheet" href="stamps.css?v=6">
+<script defer src="copy.js"></script>
+<script defer src="postcard.js?v=3"></script>
+<script defer src="stamps.js?v=6"></script><script defer src="christmas.js"></script>
+<link rel="stylesheet" href="dive.css?v=3">
+<link rel="stylesheet" href="exhibit.css?v=1">
+<link rel="stylesheet" href="pack.css?v=1">
+<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="journey.css?v=2">
+<link rel="stylesheet" href="pal.css">
+<script defer src="places.js"></script>
+<script defer src="journey.js?v=2"></script>
+<script defer src="atlas.js"></script>
+<script defer src="exhibit.js?v=1"></script>
+<script defer src="pack.js?v=2"></script>
+<script defer src="assets/dive.js?v=6"></script>
+<script defer src="route.js?v=11"></script>
+<script defer src="keepsake.js?v=6"></script>
+<link rel="stylesheet" href="sound.css">
+<script defer src="sound.js"></script>
+<link rel="stylesheet" href="music.css">
+<script defer src="music.js"></script>
+</head>
+<body>
+<main id="ocean">
+<div id="depth" aria-hidden="true"><canvas></canvas></div>
+<div id="plankton" aria-hidden="true"></div>
+<nav><a id="return" href="../apricitas/"><svg viewBox="0 0 24 24"><path d="M10 5l-7 7 7 7M3 12h18"/></svg>初见</a>
+<button id="mapMode" type="button" hidden><svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="6" r="3"/><path d="M9 17h8a3 3 0 0 0 0-6H7a2.5 2.5 0 0 1 0-5h8"/></svg><span>珍珠图</span></button>
+<div class="progress" aria-live="polite"><span id="total">00</span><i>/</i> 11</div>
+<button id="auto" type="button"><svg viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z" id="toggleIcon"/></svg><span>一键回游</span></button></nav>
+<header><div class="eyebrow">给蓝海的深海回信</div>
+<button type="button" id="medalButton" hidden aria-label="回看解锁的成就"><img src="assets/medal.svg" alt="">成就解锁 · 十一颗珍珠的约定 <span aria-hidden="true">›</span></button>
+<h1 id="headline">深海回游</h1>
+<p id="help" aria-live="polite">从 1 开始，按顺序点亮十一颗珍珠</p></header>
+<div id="field">
+ <svg id="map" viewBox="0 0 400 460" aria-hidden="true">
+  <defs>
+ <linearGradient id="trail" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="#fffdda"/><stop offset=".4" stop-color="#ffdc98"/><stop offset=".72" stop-color="#fbffed"/><stop offset="1" stop-color="#aff9ff"/></linearGradient>
+ <path id="leaf" d="M0 -3 C-6 -9 -22 -18 -18 -29 Q-14 -41 0 -32 Q13 -42 18 -29 C22 -17 8 -10 0 -3Z"/>
+ <g id="sprout" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M0 2 Q-6 22 14 42" stroke="#aaffdb" stroke-width="3.4" fill="none"/>
+  <g fill="currentColor" stroke="#defff4" stroke-width="1.6">
+   <use href="#leaf"/><use href="#leaf" transform="rotate(81)"/><use href="#leaf" transform="rotate(-80)"/>
+   <use href="#leaf" transform="rotate(158) scale(.96 .85)" fill="var(--gold)" stroke="#fffae2"/>
+  </g>
+ </g>
+ <path id="star" d="M0 -12 Q1.2 -1.2 8 0 Q1 1 0 12 Q-1.1 1 -8 0 Q-1 -1 0 -12" fill="currentColor"/>
+ <path id="arc0" d="M99 329 C47 269 43 212 91 154 C104 138 93 119 74 109 C68 106 68 101 78 99 C103 94 127 97 146 108"/>
+ <path id="arc1" d="M146 108 C178 84 207 61 248 61 C290 61 315 83 321 111 Q322 115 326 113 C342 107 363 105 363 119"/>
+ <path id="arc2" d="M363 119 C363 135 343 152 324 158 C310 177 290 194 271 205 C281 229 273 251 260 263 Q252 270 250 259 C247 239 239 230 226 223 Q177 238 148 258"/>
+ <path id="arc3" d="M148 258 C123 276 110 302 126 320 C140 329 161 314 186 319 C205 322 218 332 225 344 Q230 353 219 352 C186 349 164 382 134 365 C130 397 93 392 74 407 Q65 414 65 401 C64 376 81 359 97 342 Q104 335 99 329"/>
+ <path id="fin" d="M211 181 C178 188 174 233 157 258 C147 272 155 278 169 274 C213 262 234 226 232 203"/>
+ <path id="shape"/>
+ <clipPath id="outline"><use href="#shape"/></clipPath>
+ <radialGradient id="dorsal" gradientUnits="userSpaceOnUse" cx="203" cy="48" r="279">
+  <stop stop-color="#efffff"/><stop offset=".24" stop-color="#82f3ff"/><stop offset=".55" stop-color="#34c1fb"/>
+  <stop offset=".8" stop-color="#2586ef"/><stop offset="1" stop-color="#2356c3"/>
+ </radialGradient>
+ <linearGradient id="pearlBelly" x1=".45" y1=".28" x2=".68" y2=".59">
+  <stop stop-color="#fffef3"/><stop offset=".44" stop-color="#e9ffff"/><stop offset=".79" stop-color="#afe7ff"/><stop offset="1" stop-color="#9bcaf8"/>
+ </linearGradient>
+ <linearGradient id="shoulder" x1=".45" x2=".58" y1=".38" y2=".71">
+  <stop stop-color="#70e6ff" stop-opacity="0"/><stop offset=".6" stop-color="#2177cb" stop-opacity=".45"/><stop offset="1" stop-color="#6460ed" stop-opacity=".65"/>
+ </linearGradient>
+ <linearGradient id="waveFin" x1=".18" x2=".84" y1=".1" y2=".78">
+  <stop stop-color="#92f9ff"/><stop offset=".39" stop-color="#41d6ff"/><stop offset=".82" stop-color="#2788ea"/><stop offset="1" stop-color="#1665c8"/>
+ </linearGradient>
+ <linearGradient id="fluke" x1=".2" x2=".86" y1=".17" y2=".78">
+  <stop stop-color="#94f9ff"/><stop offset=".37" stop-color="#3acffc"/><stop offset=".71" stop-color="#3278ea"/><stop offset="1" stop-color="#354abb"/>
+ </linearGradient>
+ <linearGradient id="tail" gradientUnits="userSpaceOnUse" x1="117" y1="288" x2="133" y2="396">
+  <stop stop-color="#39bafb" stop-opacity="0"/><stop offset=".39" stop-color="#26b3f8"/>
+  <stop offset=".58" stop-color="#56e4ff"/><stop offset="1" stop-color="#247de1"/>
+ </linearGradient>
+ <linearGradient id="haloRim" x1=".08" x2=".62" y1="0" y2="1">
+  <stop stop-color="#fffbce"/><stop offset=".4" stop-color="#fff6c6"/><stop offset=".75" stop-color="#ebffff"/><stop offset="1" stop-color="#9df9ff"/>
+ </linearGradient>
+ <linearGradient id="deepEye" x1="0" y1="0" x2=".18" y2="1">
+  <stop offset=".25" stop-color="#0b204b"/><stop offset=".7" stop-color="#073672"/><stop offset="1" stop-color="#028cc5"/>
+ </linearGradient>
+ <linearGradient id="starGold" x1=".46" y1="0" x2=".62" y2="1">
+  <stop stop-color="#fffcd5"/><stop offset=".46" stop-color="#ffda67"/><stop offset="1" stop-color="#ff9549"/>
+ </linearGradient>
+ <radialGradient id="cheek">
+  <stop stop-color="#ff829a"/><stop offset=".62" stop-color="#ff9aaf"/><stop offset="1" stop-color="#ffbed5" stop-opacity="0"/>
+ </radialGradient>
+ <radialGradient id="foamLight" cx=".34" cy=".26" r=".85">
+  <stop stop-color="#ecffff" stop-opacity=".55"/><stop offset=".44" stop-color="#8cefff" stop-opacity=".03"/><stop offset="1" stop-color="#65dfff" stop-opacity=".52"/>
+ </radialGradient>
+ <g id="foam">
+  <circle r="10" fill="url(#foamLight)" stroke="#b5f9ff" stroke-opacity=".69" stroke-width=".9"/>
+  <path d="M-6 -4Q-4 -7 -1 -7" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/>
+  <circle r="1.35" cx="5" cy="4" fill="#b6f2ff"/>
+ </g>
+</defs>
+<g id="guideDots" aria-hidden="true"></g>
+<g id="beadLinks" aria-hidden="true"></g>
+<g id="skinArt" stroke-linejoin="round" stroke-linecap="round">
+ <use href="#shape" id="backlight" fill="none" stroke="#3bdcff" stroke-width="9" opacity=".57"/>
+ <use href="#shape" fill="url(#dorsal)"/>
+ <g clip-path="url(#outline)">
+  <path d="M91 154 C113 131 137 112 146 108 L145 76 L58 93 L57 175Z" fill="url(#waveFin)"/>
+  <path d="M78 104 Q106 100 125 109" stroke="#e6ffff" stroke-width="3" fill="none"/>
+  <path d="M58 302 C67 219 170 135 248 163 Q284 174 328 108 Q295 256 165 262 Q136 275 127 336Z" fill="url(#shoulder)"/>
+  <path d="M41 271 C59 191 122 115 213 66 C253 51 304 57 323 92 Q283 62 228 92 C181 119 154 121 108 179 Q68 225 41 271" fill="#d1fffe" opacity=".24"/>
+  <path d="M120 338 C81 254 166 211 214 192 C263 173 280 149 307 144 Q336 138 367 121 L375 177 L245 288 L160 333 L123 348Z" fill="url(#pearlBelly)"/>
+  <path d="M216 226 Q252 221 279 199 L286 245 L251 280Z" fill="url(#fluke)"/>
+  <path d="M260 250Q267 237 266 222" stroke="#bfffff" stroke-width="2.5" fill="none" opacity=".71"/>
+  <path d="M46 270 H232 V436 H46Z" fill="url(#tail)"/>
+  <path d="M71 396 C82 359 121 352 119 329 C138 340 162 312 201 334 Q169 328 145 343 C133 350 123 346 116 341 Q114 355 93 366Z" fill="#acffff" opacity=".34"/>
+  <path d="M76 395 Q80 372 103 355 M152 329 Q177 319 196 331" fill="none" stroke="#d6ffff" stroke-width="3.4" opacity=".87"/>
+  <path d="M61 256Q55 225 80 193 M111 158 Q137 119 179 101 M231 73C261 65 292 77 301 92 M333 117Q345 112 351 115" fill="none" stroke="#f6fffe" stroke-width="4.6" opacity=".84"/>
+  <path d="M73 258 Q79 209 119 167 M104 292 Q104 267 132 238" fill="none" stroke="#a6fbff" stroke-width="1.9" stroke-dasharray=".2 6.8"/>
+  <g id="innerStars"></g>
+ </g>
+ <use href="#shape" stroke="url(#haloRim)" fill="none" stroke-width="2.7"/>
+ <path d="M231 204 Q224 252 166 277 Q220 268 238 216Z" fill="#075db4" opacity=".18"/>
+ <path d="M211 181 C178 188 174 233 157 258 C147 272 155 278 169 274 C213 262 234 226 232 203 Q232 178 211 181Z" fill="url(#waveFin)"/>
+ <use href="#fin" fill="none" stroke="#166dbd" stroke-width="2.8"/>
+ <path d="M201 189 C183 201 179 234 161 260 M166 269 Q192 263 205 245" fill="none" stroke="#bcffff" stroke-width="3.3"/>
+ <g id="face">
+  <path d="M295 148 C308 153 332 143 350 133 C328 150 304 172 295 148Z" fill="#ff95a9"/>
+  <path d="M295 148 C307 153 336 143 356 126 M295 148 C304 171 326 151 345 135 M291 150 Q293 146 298 147" fill="none" stroke="#103e6c" stroke-width="3.1"/>
+  <ellipse cx="248" cy="157" rx="21" ry="11" transform="rotate(-13 248 157)" fill="url(#cheek)"/>
+  <path d="M240 159l2 -4 M247 158l2 -4 M254 157l2 -4" stroke="#fff7f4" stroke-width="2"/>
+  <path d="M256 104 Q264 98 272 101" stroke="#255d96" stroke-width="3.2" fill="none"/>
+  <g id="wink">
+   <ellipse cx="272" cy="130" rx="16.1" ry="18.6" fill="url(#deepEye)" stroke="#dbffff" stroke-width="2.2"/>
+   <ellipse cx="272" cy="129" rx="13.8" ry="16.5" fill="none" stroke="#0c3056" stroke-width="1.4"/>
+   <path d="M266 140 Q273 146 280 138" stroke="#4fe4ff" stroke-width="3.5" fill="none"/>
+   <circle cx="266.7" cy="123" r="6.1" fill="#fff"/>
+   <circle cx="279" cy="130" r="3" fill="#fff8ea"/>
+  </g>
+ </g>
+ <g transform="translate(214 108) rotate(10)">
+  <path d="M-5 -13 Q1 -29 7 -13 L10 -7 L17 -6 Q29 -4 18 7 L13 11 L14 19 Q15 28 5 23 L0 20 L-8 23 Q-18 28 -15 14 L-14 9 L-20 4 Q-28 -5 -15 -6 L-9 -7Z" fill="#1963b7" opacity=".22"/>
+  <path d="M-6 -15 Q0 -30 6 -15 L9 -10 L16 -9 Q29 -7 18 3 L13 8 L14 16 Q15 26 5 20 L0 17 L-8 21 Q-18 26 -15 11 L-14 6 L-20 1 Q-29 -8 -15 -9 L-9 -10Z" fill="url(#starGold)" stroke="#fffdd3" stroke-width="2.2"/>
+  <path d="M-4 -12l3 -6M-17 -4l5 -1" fill="none" stroke="white" stroke-width="3"/>
+ </g>
+ <g id="sparkles" color="#fffff5">
+  <use href="#star" transform="translate(91 229) scale(.85)"/>
+  <use href="#star" transform="translate(108 214) scale(.45)"/>
+  <use href="#star" transform="translate(140 137) scale(.5)"/>
+  <use href="#star" transform="translate(193 149) scale(.71)"/>
+  <use href="#star" transform="translate(208 141) scale(.35)"/>
+  <use href="#star" transform="translate(153 345) scale(.5)"/>
+  <use href="#star" transform="translate(90 373) scale(.42)"/>
+ </g>
+ <g class="bubbles">
+  <use href="#foam" transform="translate(371 86) scale(.69)"/>
+  <use href="#foam" transform="translate(380 59) scale(.92)"/>
+  <use href="#foam" transform="translate(365 39) scale(.36)"/>
+ </g>
+</g>
+  <use id="trailSub" href="#shape" fill="none" stroke="#6ee8ff" stroke-width="5" opacity=".66" stroke-linecap="round"/>
+  <use id="trailTop" href="#shape" fill="none" stroke="url(#trail)" stroke-width="2.25" stroke-linecap="round"/>
+
+ </svg>
+ <button id="swim" type="button" aria-label="跟小海豚去下一颗珍珠"><img src="assets/dolphin.svg" draggable="false" alt=""></button>
+ <div id="beads"></div>
+ <button type="button" id="clover" aria-label="拆开第四片叶子的回信" hidden><svg viewBox="-54 -54 108 108" color="#74e7b4"><use href="#sprout"/></svg></button>
+</div>
+<section id="memo" aria-label="拍立得的记忆">
+ <div id="photoStage">
+  <button type="button" class="turn" id="older" aria-label="上一张" title="上一张（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+  <button type="button" id="snap" aria-label="放大查看"><img src="assets/gift.svg" id="stamp" draggable="false" alt=""></button>
+  <button type="button" class="turn" id="newer" aria-label="下一张" title="下一张（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+ </div>
+ <div id="words" aria-live="polite"><h2><span id="chapter">礼物</span><span id="heading">玻璃小海豚</span></h2><p id="copy"></p>
+ <button type="button" id="openPhoto" hidden>看原件 ↗</button>
+ <button type="button" id="openExhibit" hidden>画切展柜</button>
+ <a id="visitPal" href="route.html?pal#play" hidden>陪海豚玩 ♡</a></div>
+</section>
+<div id="actions">
+ <button type="button" id="gift" hidden><svg viewBox="0 0 24 24"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C2 10 4 1 8 4Q11 5 12 9C22 10 20 1 16 4Q13 5 12 9Z"/></svg>回看礼物</button>
+ <button type="button" id="surprise" hidden><span aria-hidden="true">❄</span><span id="surpriseText">抽圣诞贺卡</span></button>
+ <button type="button" id="unseal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16v20H4zM4 5h16M4 19h16M12 8q0 4-5 4 5 0 5 4 0-4 5-4-5 0-5-4Z"/></svg>寻珠开包</button>
+ <button type="button" id="jump">点亮第 1 颗 <span>→</span></button>
+ <button type="button" id="reply" hidden>拆开回信 <span>✧</span></button>
+</div>
+</main>
+<dialog id="letter" aria-labelledby="letterHeading">
+ <button type="button" id="closeLetter" aria-label="收起回信">×</button>
+ <div class="eyebrow">给 蓝 海</div><h2 id="letterHeading">第四片，是遇见你</h2>
+ <div class="pair"><img alt="初见的棕色爪印" src="assets/first.svg"><img alt="第八张的粉色爪印" src="assets/pink.svg"></div>
+ <p>第一张右下角的小爪印，<br>游到第八张，就变成了粉色。</p>
+ <p>你在信里种下的幸运草，也长大了。<br>幸福、平安、天天开心，<br>这三个愿望，也送给你。</p>
+ <p class="last">我的幸运，是刚好遇见你。</p>
+ <a href="shore.html#return">带上回信，翻到下一页 <span>→</span></a>
+</dialog>
+</body>
+</html>

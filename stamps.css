@@ -1,0 +1,363 @@
+/* The paper strip stays in the flow between the pearl map and the caption. */
+#stampStrip,#stampBook{
+  --st-face:"STKaiti","Kaiti SC","KaiTi","Songti SC","SimSun",serif;
+  --st-ink:#783a3e;--st-rose:#ba5164;--st-dust:#f4c3c3;
+  text-shadow:none;box-sizing:border-box;
+}
+#stampStrip{
+  display:flex;align-items:center;justify-content:space-between;gap:clamp(4px,1.4vw,8px);
+  position:relative;width:min(89%,415px);height:32px;flex:0 0 auto;padding:0 10px;
+  background:linear-gradient(105deg,#fff2dc,#fff6e9 40%,#ffe5e5);
+  color:var(--st-ink);border-radius:4px;box-shadow:0 3px 9px #03152c54;
+  font:500 13px/1.1 system-ui,"Microsoft YaHei",sans-serif;white-space:nowrap;
+  user-select:none;isolation:isolate;cursor:pointer;touch-action:manipulation;
+}
+#stampStrip:before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:repeating-linear-gradient(90deg,#e98a8661 0 5px,transparent 5px 10px) top left/100% 2px repeat-x,
+             repeating-linear-gradient(90deg,#e98a8661 0 5px,transparent 5px 10px) bottom left/100% 2px repeat-x;
+}
+#stampStrip:after{content:"";position:absolute;inset:-5px 0}
+#stampStrip .stTitle{font:600 clamp(12px,3.42vw,15px)/1 var(--st-face);color:#a54420;letter-spacing:.025em}
+#stampStrip .stRow{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:clamp(1.5px,.55vw,4px);flex:1;max-width:236px}
+#stampStrip .stRow span{
+  position:relative;aspect-ratio:1;border:1px dotted #c67d87;border-radius:2px;
+  background:#f3c5cb33;display:grid;place-items:center;
+}
+#stampStrip .stRow .stFilled{
+  background:linear-gradient(140deg,#ffd4dc,#ef90a6);border:1px solid #cc7782;
+  transform:rotate(var(--st-turn));
+}
+#stampStrip .stRow .stFilled:before{
+  content:"";width:73%;height:68%;background:#a53250;
+  clip-path:polygon(50% 98%,8% 55%,0 31%,6% 13%,22% 2%,38% 6%,50% 20%,63% 5%,80% 2%,96% 14%,100% 32%,92% 55%);
+}
+#stampStrip .stCount{
+  font:600 12px/1.25 Georgia,serif;font-variant-numeric:tabular-nums;
+  border-left:1px dashed #ca8c84;padding-left:7px;
+}
+#stampStrip svg{width:9px;height:15px;flex:none}
+#stampStrip.stComplete{box-shadow:0 0 0 1px #ffedbc,0 0 18px #ffb58555}
+#stampStrip:focus-visible{outline:2px solid #fff5a4;outline-offset:3px}
+@media(max-width:355px),(max-height:630px){
+  #stampStrip{width:92%;height:28px;gap:4px;padding-inline:7px}
+  #stampStrip .stTitle{font-size:12px}
+  #stampStrip .stCount{padding-left:4px}
+}
+@media(max-width:300px){
+  #stampStrip .stTitle{font-size:11px}
+  #stampStrip svg{display:none}
+}
+
+#stampBook{
+  width:min(94vw,640px);max-width:none;max-height:92vh;max-height:92dvh;overflow:auto;
+  padding:clamp(12px,4vw,25px);overscroll-behavior:contain;color-scheme:light;
+  border:1px solid #fff6ee;border-radius:16px;color:var(--st-ink);
+  background:radial-gradient(ellipse at 89% 11%,#ffe2df,transparent 68%),#fff9f0;
+  box-shadow:0 18px 76px #0015347a;font:15px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  text-align:center;scrollbar-width:thin;
+}
+#stampBook::backdrop{background:#02172fca;backdrop-filter:blur(9px)}
+#stampBook [hidden]{display:none!important}
+#stampBook .stBar{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;margin-bottom:14px}
+#stampBook .stKicker{font-size:12px;color:#965553;letter-spacing:.08em}
+#stampBook #stHeading{font:600 clamp(22px,5.9vw,31px)/1.3 var(--st-face);margin:2px 0 0;letter-spacing:.05em}
+#stampBook button{
+  height:42px;min-width:42px;display:inline-flex;align-items:center;justify-content:center;
+  gap:5px;padding:0 16px;color:#853e44;background:#fffaf485;border:1px solid #ce8c8e;
+  border-radius:24px;white-space:nowrap;cursor:pointer;font:inherit;touch-action:manipulation;
+}
+#stampBook button:hover{background:#fffdfa}
+#stampBook button:focus-visible{outline:2px solid #963c52;outline-offset:2px}
+#stampBook .stClose{padding:0;width:42px;font:23px/1 system-ui}
+#stampBook .stViewport{
+  --st-ratio:1.54;position:relative;width:100%;aspect-ratio:var(--st-ratio);overflow:auto;
+  overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom;user-select:none;
+  scrollbar-width:thin;scrollbar-color:#d1998f #f0d9c5;cursor:zoom-in;
+  box-shadow:0 2px 3px #84472826,0 6px 20px #6d2c141a;outline:1px solid #ab796448;background:#f2e4ca;
+}
+#stampBook .stViewport.stLarge{cursor:grab}
+#stampBook .stViewport:focus-visible{outline:2px solid #963c52;outline-offset:2px}
+#stampBook .stLarge:active{cursor:grabbing}
+#stampBook .stSurface{width:100%;aspect-ratio:var(--st-ratio);position:relative}
+#stampBook .stLarge .stSurface{width:240%}
+#stampBook .stOriginal,#stampBook .stCard{width:100%;height:100%;position:absolute;inset:0;display:block;pointer-events:none}
+#stampBook .stOriginal{object-fit:contain}
+#stampBook .stCard{
+  background:
+    linear-gradient(0deg,transparent 40%,#fff8d920 63%,transparent 78%),
+    radial-gradient(ellipse at 29% 30%,#fff6dba6,transparent 80%),
+    repeating-linear-gradient(73deg,#ae7c4205 0 1px,transparent 1px 3px),
+    linear-gradient(14deg,#ebe0c8,#f5e8cf 65%,#f7e5c7);
+  container-type:inline-size;overflow:hidden;
+}
+#stampBook .stExample{position:absolute;top:4.3%;left:2.2%;width:12.7%;aspect-ratio:1;transform:rotate(-3deg)}
+#stampBook .stImprints{
+  position:absolute;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));
+  left:16.9%;top:5%;width:73.7%;column-gap:1.23%;row-gap:4%;transform:rotate(-1deg);
+}
+#stampBook .stImprints>span{display:block;aspect-ratio:1;transform:rotate(var(--st-turn));position:relative}
+#stampBook .stImprints>span:not(.stFilled){outline:1px dashed #ca977052;outline-offset:-1px;border-radius:4%}
+#stampBook .stImprints>span:not(.stFilled) .stSeal{display:none}
+#stampBook .stSeal{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  container-type:inline-size;box-shadow:inset 0 0 0 .035em #c78788,0 1px #9966751a;
+  background:radial-gradient(ellipse at 45% 40%,#ffc2caaa,transparent 53%),
+    repeating-conic-gradient(from 35deg,#ffe9db33 0 25%,#eea1aa25 0 50%) 0/35% 35%,
+    linear-gradient(143deg,#f6cecc,#edbabe 48%,#f9d9cd);
+  border-radius:6%;color:#fff1dc;line-height:1.18;opacity:.92;
+}
+#stampBook .stSeal:before{content:"♥";position:absolute;inset:0;display:grid;place-items:center;color:#d36c8055;font-size:73cqw}
+#stampBook .stSeal i,#stampBook .stSeal b{
+  position:relative;display:block;white-space:nowrap;font:800 29cqw/1.24 system-ui,"Microsoft YaHei",sans-serif;
+  color:#fff2e6;-webkit-text-stroke:3.4cqw #a15a66;paint-order:stroke fill;
+}
+#stampBook .stSeal b{font-size:31cqw;line-height:1.16}
+#stampBook .stExample .stSeal{box-shadow:inset 0 0 0 .42cqw #cf8583;background-color:#ee9292}
+#stampBook .stInk{
+  position:absolute;left:6.7%;bottom:3.2%;color:#ce6415;letter-spacing:.09em;
+  transform:rotate(1deg);font:700 6.15cqw/1.2 var(--st-face);white-space:pre;
+}
+#stampBook .stControls{display:flex;align-items:center;justify-content:center;gap:10px;margin:15px auto}
+#stampBook .stControls svg{width:17px;height:17px}
+#stampBook [aria-pressed=true] .stPlus{display:none}
+#stampBook .stMessage{border-top:1px dashed #cc8d866b;padding:14px 0 2px}
+#stampBook .stWish{font:600 clamp(17px,4.5vw,22px)/1.4 var(--st-face);color:#a23a4f}
+#stampBook #stStory{font-size:clamp(13px,3.5vw,15px);line-height:1.65;margin:6px 0 0}
+@media(prefers-reduced-motion:no-preference){
+  #stampBook[open]{animation:stUnfold .32s ease-out both}
+  @keyframes stPress{
+    0%{scale:1.85;opacity:0}
+    46%{scale:.87;opacity:1}
+    72%{scale:1.1}
+    100%{scale:1}
+  }
+  @keyframes stUnfold{from{opacity:0;transform:translateY(12px) rotate(-1.5deg)}}
+}
+
+/* The paper strip is shared by the gift and the dive. The two gold stars
+   mark the two 加满 stamps on the real sheet. */
+#ocean #stampStrip,#giftMount #stampStrip{
+  --pad:12px;--ink-height:8px;
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;
+  grid-template-rows:1fr var(--ink-height);align-items:center;
+  gap:5px 8px;padding:7px var(--pad) 10px;
+  width:min(91%,437px);height:53px;min-width:0;
+  border:1px solid #ffdfbb;border-radius:6px;
+  background:linear-gradient(113deg,#ffefd8,#fff9e7 44%,#ffe2de);
+  box-shadow:0 3px 13px #011c4196,inset 0 0 6px #ffc4b165;
+  z-index:2
+}
+#stampStrip .stRow{width:100%;max-width:none}
+#stampStrip .stRow span{width:100%;justify-self:center;max-width:19px}
+#stampStrip .stTrack{
+  grid-area:2/1/3/-1;position:relative;display:block;height:100%;
+  border-radius:20px;background:#eac6b9;box-shadow:inset 0 1px 3px #88344445,0 1px #fff9ec;
+}
+#stampStrip .stFill{
+  display:block;position:relative;height:100%;width:0;border-radius:inherit;
+  background:linear-gradient(90deg,#cc456d,#ff7993 54%,#ffb551);
+  box-shadow:inset 0 -1.5px 1px #a6414c6e,inset 0 1px 1px #fff2c7a1,0 0 6px #ff796966
+}
+#stampStrip .stFill:before{
+  content:"";position:absolute;inset:1px 1px auto;height:34%;border-radius:30px;
+  background:linear-gradient(90deg,transparent,#fff6d898,#fffdf597);
+}
+#stampStrip .stFill:after{
+  content:"";position:absolute;top:50%;right:0;transform:translate(50%,-50%);
+  width:calc(var(--ink-height) + 3px);aspect-ratio:1;
+  border-radius:50%;border:1px solid #d19758;
+  background:radial-gradient(circle at 36% 26%,white 10%,#fff4c1 42%,#ffc657 77%);
+  box-shadow:0 0 6px 1px #ffec89,0 1px 3px #8624224a
+}
+.stFlag{
+  width:calc(var(--ink-height) + 8px);aspect-ratio:1;
+  position:absolute;top:50%;transform:translate(-50%,-50%);left:100%;
+  filter:drop-shadow(0 1px 1px #723c414f)
+}
+.stFlag:before,.stFlag:after{
+  content:"";position:absolute;inset:0;
+  clip-path:polygon(50% 0,65% 32%,100% 37%,74% 63%,80% 98%,50% 82%,18% 98%,24% 63%,0 37%,35% 32%);
+  background:#b58669
+}
+.stFlag:after{inset:2px;background:#ffe6bd}
+.stFlag.lit:before{background:#d8773a}
+.stFlag.lit:after{background:linear-gradient(#fffdcd,#ffcc35 65%)}
+.stFlag.lit{filter:drop-shadow(0 0 4px #ffb531)}
+#stampStrip .stFloat{
+  pointer-events:none;opacity:0;position:absolute;bottom:100%;white-space:nowrap;
+  font:600 15px/1.3 var(--st-face);padding:5px 11px;color:#983b52;
+  background:#fff4da;border:1px solid #ffd493;border-radius:20px;
+  box-shadow:0 0 16px #ffb76c7a,0 2px 8px #05245275;
+}
+#stampStrip .stFloat:before{content:"♥";font:13px Georgia;color:#df5976;margin-right:4px}
+#ocean #stampStrip.stComplete{border-color:#ffefae;box-shadow:0 0 0 1px #ffcf87b3,0 0 18px #ffc67959}
+#giftMount{position:relative;margin:.9em auto 0;width:100%;display:flex;justify-content:center}
+#giftMount #stampStrip{
+  width:min(100%,460px);transform:rotate(-1deg);border-radius:4px;
+  box-shadow:0 2px 4px #81371729,0 5px 14px #7c4c3326;
+}
+#giftMount #stampStrip .stTitle{font-size:clamp(12px,3.6cqw,16px)}
+#giftMount #stampStrip .stRow{gap:2px}
+#giftMount #stampStrip .stTitle,#giftMount #stampStrip .stCount{white-space:nowrap}
+#giftMount+#original{margin-top:7px}
+#shore[data-view=gift] .letter{padding-bottom:clamp(16px,2.5dvh,30px)}
+#shore[data-view=gift] #line1,#shore[data-view=return] #line1{font-size:.92em}
+#shore #medalButton{
+  position:absolute;top:-8%;right:1%;width:clamp(48px,17%,103px);
+  aspect-ratio:1;transform:rotate(10deg);z-index:3;filter:drop-shadow(0 3px 4px #56381c4f)
+}
+#medalButton img{display:block;width:100%;height:auto;pointer-events:none}
+#ocean.done header .eyebrow{display:none}
+#ocean #medalButton{
+  pointer-events:auto;position:relative;z-index:1;display:inline-flex;
+  margin:-5px auto 0;color:#ffeba6;font:600 clamp(14px,1.86dvh,21px)/1.05 var(--serif);
+  letter-spacing:.09em;text-shadow:0 1px 4px #044064
+}
+#ocean #medalButton img{width:1.95em;filter:drop-shadow(0 0 6px #ffc9687a)}
+#ocean #medalButton span{font:1.2em Georgia}
+#ocean #medalButton:after{content:"";position:absolute;inset:-6px 0}
+#medalButton:hover{filter:brightness(1.13)}
+#ocean #field{width:min(94%,38dvh)}
+#ocean #stampStrip{margin:5px 0 clamp(11px,1.7dvh,20px)}
+@media (min-height:940px) and (orientation:portrait){
+  #ocean #field{width:min(93%,39dvh,690px)}
+}
+@media(max-height:750px){
+  #ocean #field{width:min(92%,35.9dvh)}
+  #ocean #stampStrip{margin:3px 0 9px}
+}
+@media(max-width:369px),(max-height:740px){
+  #ocean #stampStrip,#giftMount #stampStrip{
+    --pad:9px;--ink-height:6px;
+    height:44px;gap:4px 5px;padding-block:6px 8px
+  }
+  #ocean #stampStrip .stTitle,#giftMount #stampStrip .stTitle{font-size:12px}
+  #giftMount{margin-top:.65em}
+}
+@media(max-height:630px){
+  #ocean #field{width:clamp(194px,35.4dvh,225px)}
+  #ocean #medalButton{font-size:12px}
+  #ocean #stampStrip{margin:2px 0 6px}
+  #shore[data-view=gift] #portraits .print{width:min(24vw,12.1dvh)}
+  #shore[data-view=gift] #original{min-height:22px;font-size:13px;padding:2px 10px}
+  #shore[data-view=gift] #giftMount{margin-top:.42em}
+  #shore[data-view=gift] .letter{padding-bottom:11px}
+}
+@media(max-aspect-ratio:11/10){
+  #shore[data-view=gift]{gap:.8dvh}
+}
+@media(min-width:470px) and (min-aspect-ratio:11/10){
+  #ocean #field{width:min(100%,54dvh,680px)}
+  #ocean #stampStrip{width:min(100%,50dvh,478px);margin:0}
+  #ocean #stampStrip .stTitle{font-size:clamp(12px,1.72dvh,16px)}
+  #ocean #stampStrip .stRow{gap:2.5px}
+}
+@media (min-width:470px) and (min-aspect-ratio:11/10) and (max-height:640px),
+       (min-width:470px) and (min-aspect-ratio:11/10) and (max-width:859px){
+  #ocean #field{width:min(100%,max(184px,54dvh))}
+  #ocean #stampStrip,#giftMount #stampStrip{--pad:8px;--ink-height:5px;height:39px;gap:2px 4px;padding-block:5px 7px}
+  #ocean #stampStrip{width:min(100%,390px)}
+  #ocean #stampStrip .stTitle,#giftMount #stampStrip .stTitle{font-size:11px}
+  #ocean #stampStrip .stRow span,#giftMount #stampStrip .stRow span{max-width:15px}
+  #ocean #stampStrip .stRow,#giftMount #stampStrip .stRow{gap:1.5px}
+  #ocean.done header{display:flex;flex-direction:column;align-items:center}
+  #ocean.done #headline{order:-1}
+  #ocean.done #help{display:none}
+  #ocean #medalButton{font-size:12px;line-height:1;margin:0;letter-spacing:.04em}
+  #ocean #medalButton img{width:1.65em}
+  #giftMount{margin-top:.5em}
+  #shore #medalButton{right:6%;width:19%}
+  #shore[data-view=gift] .letter{padding-bottom:12px}
+}
+@media (min-width:470px) and (min-aspect-ratio:11/10) and (max-height:450px){
+  #shore[data-view=gift] #portraits .print{width:min(14vw,18dvh)}
+  #shore[data-view=gift] .post-office{padding-block:38px 4px}
+  #shore[data-view=gift] .letter{padding-block:6dvh 9px}
+  #shore[data-view=gift] #original{min-height:22px;padding-block:1px}
+  #giftMount #stampStrip .stCount{display:none}
+  #ocean #field{width:min(100%,max(180px,54dvh))}
+  #stampStrip .stFloat{font-size:12px;padding:3px 7px}
+}
+/* A keepsake hung over the sea, with the eleven points of light around it. */
+#award{
+  color-scheme:dark;margin:auto;position:fixed;overflow:auto;
+  padding:clamp(22px,4dvh,39px) clamp(14px,5vw,38px) clamp(20px,3.75dvh,40px);
+  width:min(91vw,462px);max-width:none;max-height:94dvh;
+  color:#fff6d5;text-align:center;font:normal 17px/1.55 "STKaiti","Kaiti SC",KaiTi,serif;
+  background:radial-gradient(ellipse at 50% 23%,#146e7dc9,transparent 50%),linear-gradient(160deg,#083954ed,#021730f5 78%),url("assets/sea.webp") center/cover;
+  border:1px solid #f7d48e;border-radius:34px 34px 14px 14px;
+  outline:1px solid #ced58d60;outline-offset:-8px;
+  box-shadow:0 15px 85px #000818a1,0 0 45px #69cfbe42,inset 0 0 25px #45c9c04d;
+}
+#award::backdrop{background:#000d24a3;backdrop-filter:blur(6px)}
+#award .awardClose{
+  position:absolute;z-index:3;right:10px;top:9px;width:40px;height:40px;
+  border-radius:100%;font:25px/1 Georgia;color:#ffedca
+}
+.awardEmblem{
+  display:grid;place-items:center;position:relative;margin:0 auto;isolation:isolate;
+  width:min(52vw,28dvh,210px);aspect-ratio:1;container-type:inline-size
+}
+.awardEmblem img{width:100%;position:relative;display:block;filter:drop-shadow(0 0 11px #ffdf975e) drop-shadow(0 5px 3px #07113585)}
+.awardRays{
+  position:absolute;inset:-40%;z-index:-1;
+  background:repeating-conic-gradient(#fef0af63 0deg,transparent 6deg 14.4deg);
+  mask-image:radial-gradient(ellipse,#000 26%,transparent 67%);
+}
+.awardEmblem i{
+  position:absolute;left:50%;top:50%;width:10px;height:14px;
+  background:#fff4b7;clip-path:polygon(50% 0,63% 36%,100% 50%,63% 64%,50% 100%,37% 64%,0 50%,37% 36%);
+  transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-56cqw);
+}
+.awardEmblem i:nth-child(even){width:6px;height:9px}
+.awardText{position:relative}
+#award .awardKicker{
+  color:#f7d489;display:flex;justify-content:center;align-items:center;
+  font-size:clamp(14px,2dvh,17px);letter-spacing:.12em;gap:12px;margin:2.6dvh auto 5px
+}
+.awardKicker:after,.awardKicker:before{content:"";width:47px;height:1px;background:linear-gradient(90deg,#ffdc9700,#ffdc97)}
+.awardKicker:after{transform:rotate(180deg)}
+#award h2{font-size:clamp(24px,min(7.2vw,4.5dvh),38px);line-height:1.3;letter-spacing:.06em;margin:0 auto .26em;color:#fffce1}
+.awardTally{display:inline-block;color:#a8fbee;font-size:clamp(14px,2.2dvh,17px);letter-spacing:.07em}
+#award .awardWish{font-size:clamp(13px,3.8vw,17px);line-height:1.7;margin:2dvh -5px 2.4dvh;color:#fff8e9}
+#award button{display:flex;justify-content:center;align-items:center;margin-inline:auto;cursor:pointer}
+#keepMedal{
+  color:#1e3d54;letter-spacing:.13em;font:600 17px/1.1 "STKaiti",KaiTi,serif;background:linear-gradient(115deg,#fff1c0,#ffc976);
+  min-width:10em;min-height:45px;padding:0 20px;border-radius:25px;box-shadow:0 3px 14px #ffd28d40
+}
+#awardLetter{min-height:35px;margin-top:8px;font-size:15px;color:#c3fafa}
+#award button:hover{filter:brightness(1.12)}
+#award button:focus-visible,#medalButton:focus-visible{outline:2px solid #fff6af;outline-offset:2px}
+@media(min-width:535px) and (min-aspect-ratio:11/10) and (max-height:560px){
+  #award[open]{
+    display:grid;grid-template-columns:37% minmax(0,1fr);align-items:center;gap:2%;
+    width:min(92vw,662px);padding:25px 19px 17px
+  }
+  .awardEmblem{width:min(94%,46dvh)}
+  #award .awardKicker{font-size:13px;margin-top:0}
+  #award h2{font-size:24px}
+  #award .awardWish{margin-block:6px 10px;font-size:13px}
+  #awardLetter{margin-top:3px}
+  #keepMedal{min-height:38px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #stampStrip .stFresh{animation:stPress .52s .16s cubic-bezier(.21,.8,.35,1) both}
+  #stampStrip:not(.stQuiet) .stFlag.lit{animation:stShine .57s .92s ease-out backwards}
+  #shore[data-view=gift] #other{animation:stReceive .8s cubic-bezier(.17,.84,.25,1.2) both}
+  #shore[data-view=gift] #stampStrip{animation:stUnroll .78s .38s cubic-bezier(.13,.76,.21,1) both}
+  #shore[data-view=return] #medalButton{animation:stReceive .86s .38s cubic-bezier(.17,.84,.25,1.2) both}
+  .done #medalButton img{animation:stReceive .69s .32s cubic-bezier(.17,.84,.25,1.12) both}
+  #award[open]{animation:stArrive .44s ease-out both}
+  #award[open] .awardEmblem img{animation:stMedal .98s cubic-bezier(.2,.68,.23,1) both}
+  #award[open] .awardText{animation:stArrive .49s .4s ease-out both}
+  #award[open] .awardRays{animation:stTurn 46s linear infinite}
+  #award[open] .awardEmblem i{animation:stTwinkle 2.7s var(--lag) ease-in-out infinite}
+  @keyframes stShine{0%{scale:1;filter:saturate(.3)}50%{scale:1.65;filter:drop-shadow(0 0 8px gold)}100%{scale:1}}
+  @keyframes stReceive{0%{opacity:0;scale:.5;translate:0 30px;rotate:-15deg}65%{opacity:1;rotate:5deg}100%{scale:1;translate:0 0;rotate:0deg}}
+  @keyframes stUnroll{0%{clip-path:inset(0 100% 0 0);translate:15% 14px}85%,100%{clip-path:inset(-20%);translate:0 0}}
+  @keyframes stArrive{from{translate:0 15px;opacity:0}}
+  @keyframes stMedal{0%{transform:perspective(440px) rotateY(-225deg) scale(.25);opacity:0}44%{opacity:1}72%{transform:perspective(440px) rotateY(12deg) scale(1.09)}100%{transform:perspective(440px) rotateY(0) scale(1)}}
+  @keyframes stTurn{to{rotate:360deg}}
+  @keyframes stTwinkle{0%,100%{opacity:.24}51%{opacity:1;filter:brightness(1.7)}}
+}

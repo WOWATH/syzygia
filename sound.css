@@ -1,0 +1,31 @@
+#soundToggle,#packDialog .pkBar #soundToggle,#ocean nav #soundToggle{
+ display:inline-flex;justify-content:center;align-items:center;flex:none;
+ width:auto;min-width:30px;aspect-ratio:1;padding:0;border-radius:50%;pointer-events:auto;
+}
+#soundToggle svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+#ocean nav button#soundToggle[aria-pressed]{padding:0}
+#ocean nav #soundToggle svg{display:block;width:18px;height:18px;flex:none}
+#soundToggle[aria-pressed=true] .silent,#soundToggle[aria-pressed=false] .audible{display:none}
+#soundToggle[aria-pressed=true] .audible{stroke:#a1f7ff}
+#shore #soundToggle{margin-left:8px}
+#shore #soundToggle[aria-pressed=true] .audible{stroke:#016991}
+.petTop #soundToggle,#packDialog .pkBar #soundToggle{margin:0 8px 0 auto}
+#ocean:not(.immersive) nav:not(:has(#mapMode:not([hidden]))){display:flex;align-items:center;justify-content:space-between;gap:8px}
+#ocean:not(.immersive) nav .progress{margin-inline:auto}
+#ocean:not(.immersive) nav #soundToggle{margin-left:auto}
+#ocean nav .progress{white-space:nowrap}
+@media(max-width:440px){
+ #ocean nav{padding-inline:max(2.4vw,env(safe-area-inset-left)) max(2.4vw,env(safe-area-inset-right));column-gap:4px}
+ #ocean nav :is(a,button){padding-inline:9px;font-size:12px;gap:4px}
+ #ocean nav .progress{font-size:14px;letter-spacing:0}
+ #ocean nav .progress i{margin:0 3px}
+ #ocean nav #soundToggle{height:34px}
+}
+@media(max-width:355px){
+ #ocean nav :is(#mapMode,#auto) svg{display:none}
+ #ocean nav :is(a,button){padding-inline:7px}
+ #ocean nav .progress{font-size:13px}
+ #ocean nav #soundToggle{height:31px}
+}
+@media(max-height:490px){#ocean nav #soundToggle{height:30px}}
+@media(max-width:265px){.petTop #soundToggle{margin-inline:auto;min-width:23px}}

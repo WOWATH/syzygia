@@ -1,0 +1,96 @@
+/* One clear canvas under the 2D guide. Neither it nor the toy props can
+   intercept a tap on a photograph, the pearl or a travelling dolphin. */
+.foamTrail,.palRig{display:none;pointer-events:none}
+#visitPal{display:none}
+#ocean.immersive #visitPal:not([hidden]){
+ display:inline-flex;align-items:center;min-height:30px;padding:0 .35em;
+ font-size:clamp(13px,min(3.6vw,1.8dvh),17px);color:#ffe5ae;text-decoration:none;
+}
+#ocean.immersive #visitPal:hover{text-decoration:underline;text-underline-offset:3px}
+#ocean.immersive:has(#swim[data-play]) #help:not(.warning){font-size:0}
+#ocean.immersive:has(#swim[data-play]) #help:not(.warning)::after{
+ content:var(--hint-key);font-size:clamp(12px,1.78dvh,18px);
+}
+@media(pointer:coarse){
+ #ocean.immersive:has(#swim[data-play]) #help:not(.warning)::after{content:var(--hint-pat)}
+}
+#ocean.immersive .foamTrail{
+ position:absolute;inset:0;display:block;width:100%;height:100%;
+}
+#ocean.immersive #swim{touch-action:pinch-zoom;-webkit-touch-callout:none}
+#ocean.immersive #swim.acting img{opacity:0}
+#ocean.immersive #swim.acting .palRig{
+ display:block;position:absolute;inset:0;overflow:visible;
+ width:100%;height:100%;transform:var(--glide) scale(var(--pal-size,1));
+ filter:drop-shadow(0 2px 3px #0020476b) drop-shadow(0 0 6px #6eeeff84);
+}
+#ocean.palRoom #swim .palRig{pointer-events:auto;cursor:pointer}
+#ocean.palRoom #swim:focus-visible{outline-offset:7px}
+#ocean.palRoom #swim.acting .palRig{
+ filter:drop-shadow(0 9px 6px #03143856) drop-shadow(0 0 16px #57eaf57a)
+}
+#ocean.palRoom::after{
+ background:radial-gradient(ellipse at 45% 47%,#70f2ff19,transparent 55%),
+ linear-gradient(#03112a55,transparent 30% 65%,#01163366 84%,#04122c91);
+}
+.petRoomPanel,.petDust{position:absolute;inset:0;z-index:4;pointer-events:none}
+.petRoomPanel :is(a,button){pointer-events:auto}
+.petTop{position:absolute;inset:max(2.5dvh,env(safe-area-inset-top) + 8px) 5% auto;display:flex;justify-content:space-between}
+.petTop :is(a,button){
+ padding:0 1.2em;height:clamp(34px,5.15dvh,52px);border-radius:3em;
+ background:#0017337d;border:1px solid #b3efff69;backdrop-filter:blur(8px);
+ font-size:clamp(13px,min(3.65vw,1.85dvh),19px);line-height:1
+}
+.petTop svg{width:1.35em;height:1.35em}
+.petTitle{position:absolute;top:13.8%;left:0;width:100%;font-family:var(--serif)}
+.petTitle small{font-size:clamp(13px,min(4vw,2.26dvh),22px);color:#ffebbe}
+.petTitle small::before,.petTitle small::after{
+ content:"";display:inline-block;vertical-align:middle;height:1px;width:2.5em;margin-inline:.8em;
+ background:linear-gradient(to right,transparent,#ffe6bb)
+}
+.petTitle small::after{transform:scaleX(-1)}
+.petTitle h1{font:normal clamp(26px,min(10vw,6.4dvh),76px)/1.32 var(--serif);margin:.17em 0 0;letter-spacing:.105em;padding-left:.105em;text-shadow:0 2px 5px #051d43,0 0 17px #a6fffc66}
+.petToys{
+ position:absolute;bottom:max(6.7%,env(safe-area-inset-bottom) + 9px);width:100%;
+ display:grid;justify-items:center;gap:clamp(9px,2dvh,22px)
+}
+.petToys h2{font:normal clamp(19px,min(6.2vw,3.7dvh),39px)/1.2 var(--serif);letter-spacing:.06em;
+ color:#fff9df;text-shadow:0 2px 9px #051933}
+.petToys h2::before,.petToys h2::after{content:"✧";font-size:.65em;margin:0 1.2em;color:var(--gold);vertical-align:middle}
+.petChoices{display:flex;gap:clamp(9px,min(4vw,2.5dvh),32px)}
+.petChoices button{
+ width:clamp(42px,min(13.3vw,7.7dvh),82px);aspect-ratio:1;position:relative;border-radius:50%;
+ background:radial-gradient(ellipse at 37% 9%,#83dafa7a,#0e528188 51%,#032044ca);
+ border:1px solid #89eaff94;box-shadow:inset 0 -3px 8px #97f7ff4d,0 3px 8px #00132859;
+ transition:box-shadow .28s,translate .28s;backdrop-filter:blur(7px)
+}
+.petChoices svg{width:65%;height:65%}
+.petChoices button[aria-pressed=true]{
+ border-color:#fff7bd;translate:0 -6%;box-shadow:0 0 0 2px #214c69,0 0 0 3px #ffe17f,
+ 0 0 17px #ffda73a1,inset 0 -3px 12px #ffde7b78
+}
+.petChoices button:hover{translate:0 -9%}
+.petToys p{font-size:clamp(12px,min(3.9vw,2dvh),20px);color:#c3f8ff;letter-spacing:.08em}
+.petDust{overflow:hidden;z-index:0}
+.petDust i{position:absolute;bottom:-8%;display:block;aspect-ratio:1;border-radius:50%;background:#d1ffff;
+ opacity:.1;box-shadow:0 0 9px #bcffff;animation:floatFoam linear infinite}
+.petDust i:nth-child(5n+1){background:radial-gradient(ellipse at 25% 17%,white,#9defff26 25%,transparent 66%,#9fe6fc9e);border:1px solid #d2ffffac}
+@keyframes floatFoam{
+ 0%{transform:translate(0,0);opacity:0}14%{opacity:.7}54%{transform:translate(19px,-66dvh);opacity:.24}
+ 84%{opacity:.71}100%{transform:translate(-24px,-113dvh);opacity:0}
+}
+#ocean.palRoom.still .petDust i{animation-play-state:paused}
+@media(min-aspect-ratio:11/10){
+ .petTitle{top:6.4%}
+ .petToys{bottom:4%}
+ .petToys p{font-size:clamp(12px,1.8dvh,18px)}
+}
+@media(max-height:540px){
+ .petTop :is(a,button){padding-inline:.82em;height:32px}
+ .petTitle small,.petToys p{display:none}
+ .petTitle h1{font-size:min(6.7dvh,6vw)}
+ .petToys{gap:6px}
+ .petChoices button{width:clamp(32px,10dvh,52px)}
+ .petToys h2{font-size:clamp(15px,4dvh,23px)}
+}
+@media (prefers-reduced-motion:reduce){.petDust i{animation:none}}
