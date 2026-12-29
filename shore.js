@@ -28,12 +28,15 @@
   $(img).src='assets/'+data[0]+(data[0]==='gift'?'.svg':'.webp');$(img).alt=data[2];$(label).textContent=data[1];
  }
  function render(){
-  epoch++;const state=location.hash.slice(1);
+  epoch++;const state=shore.hasAttribute('data-epilogue')?'return':location.hash.slice(1);
+  if(shore.hasAttribute('data-epilogue'))document.title=word('end.title');
   const key=Object.prototype.hasOwnProperty.call(scenes,state)?state:'arrival',scene=scenes[key];
   const closed=key==='arrival',next=key==='gift'||key==='return';
   shore.dataset.view=key;
   $('tomorrow').classList.remove('waved');$('title').textContent=scene.title;$('hint').textContent=scene.hint;
-  show('tomorrow',key==='return');show('again',!closed);show('mail',closed);show('page',!closed);
+  const finale=key==='return'&&typeof window.openCheki!=='function';
+  show('tomorrow',key==='return');show('again',!closed&&!finale);show('mail',closed);show('page',!closed);
+  show('fast',!finale);
   show('giftMount',key==='gift');show('medalButton',key==='return');
   window.renderStamps(key==='return'?11:0,true);
   show('open',!next);show('take',next);

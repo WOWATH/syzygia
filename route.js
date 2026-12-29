@@ -208,7 +208,11 @@
   $('swim').disabled=count===last;
   $('reply').hidden=$('clover').hidden=!finished;
   $('medalButton').hidden=!finished;
-  $('return').href=finished?'shore.html#return':'../apricitas/';
+  // In the voyage the only shore page is the epilogue. Keep the private album's cover.
+  const album=typeof window.openCheki==='function';
+  $('return').hidden=!finished&&!album;
+  if(album)$('return').href=finished?'shore.html#return':'index.html';
+  else $('return').lastChild.textContent='尾声';
   $('ocean').classList.toggle('done',finished);
   dive?.view(seen,count,finished);
   if(!dive?.active())window.journey.render(finished?0:seen);
@@ -409,16 +413,12 @@
   restore(stop);
   return;
  }
- // #gift is a route marker. Keep it off DOM ids to avoid scrolling to a control on arrival.
- const handoff=location.hash==='#gift'&&new URLSearchParams(location.search).get('from')==='first-light'
-    &&!window.blueStudio&&typeof window.openCheki!=='function';
- if(saved&&(saved<last||handoff||location.hash==='#return')){
+ // Opening the voyage never grants a pearl or starts an unrequested pack.
+ if(saved&&(saved<last||location.hash==='#return'||location.hash==='#gift')){
   resuming=true;restore(saved);
  }else {position(0,...offsets[0]);memo(0)}
  if(location.hash==='#miniatures'&&window.inspectMiniature){
   window.inspectMiniature(0);
- }else if(handoff&&!saved){
-  findPack();
  }else if(tour){
   $('atlasBtn').click();
  }else if(sample){
