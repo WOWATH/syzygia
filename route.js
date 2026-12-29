@@ -1,3 +1,55 @@
+// A tiny, reusable 2D counterpart of the WebGL shell for the map, the
+// reduced-motion view and the exported keepsake. No external textures.
+(() => {
+ const cache=new Map();
+ window.pearlFace=kind=>{
+  if(cache.has(kind))return cache.get(kind);
+  const night=kind==='night',jade=kind==='jade';
+  const face=document.createElement('canvas');face.width=face.height=160;
+  const g=face.getContext('2d');
+  const stops=(grad,colors)=>{
+   colors.forEach(([x,c])=>grad.addColorStop(x,c));return grad;
+  };
+  function oval(x,y,w,h,c,a=0){
+   g.fillStyle=c;g.beginPath();g.ellipse(x,y,w,h,a,0,Math.PI*2);g.fill();
+  }
+  function arc(r,from,to,paint,w){
+   g.beginPath();g.arc(80,80,r,from,to);
+   g.strokeStyle=paint;g.lineWidth=w;g.lineCap='round';g.stroke();
+  }
+  const bezel=stops(g.createLinearGradient(19,22,136,144),
+   night?[[0,'#d2fffc'],[.32,'#528cd1'],[.68,'#3765a3'],[1,'#b9ffff']]:
+   [[0,'#fffff0'],[.19,'#f2b45b'],[.32,'#fffdd1'],[.65,'#cd8840'],[.9,'#fff9bf'],[1,'#ffc965']]);
+  oval(80,80,79,79,bezel);
+  const colours=night?[[0,'#124875'],[.48,'#083056'],[.71,'#1c557e'],[.87,'#69b4cb'],[.96,'#204d7e'],[1,'#8adfed']]:
+   jade?[[0,'#f8fffc'],[.45,'#c8ffe9'],[.73,'#72dacd'],[.87,'#8db4ea'],[1,'#d9ffff']]:
+   [[0,'#fffef5'],[.45,'#fff6e4'],[.67,'#ffddda'],[.82,'#a7cbee'],[.94,'#dfc1e0'],[1,'#fff4e0']];
+  oval(80,80,74,74,stops(g.createRadialGradient(79,68,2,80,80,74),colours));
+  const flare=(x,y,r,color)=>oval(x,y,r,r,stops(g.createRadialGradient(x,y,0,x,y,r),[[0,color],[1,color.slice(0,7)+'00']]));
+  g.save();g.beginPath();g.arc(80,80,73,0,7);g.clip();
+  flare(17,72,59,night?'#61c6fe9a':'#ffe5a6');
+  flare(129,103,51,night?'#966cf580':'#93fffc');
+  flare(68,27,52,night?'#3ea9deae':'#d5faff');
+  flare(95,145,49,night?'#65d5ee74':'#fff8bd');
+  arc(66,.23,1.72,night?'#b4ffff88':'#fffefbd9',4.1);
+  arc(61,.67,1.86,night?'#8fffff54':'#fffce8c2',2.7);
+  arc(71,2.03,3.15,'#ffffe592',2);
+  arc(73,3.61,5.85,'#fff7d9b8',3);
+  oval(49,32,23,10,night?'#e5ffff':'#ffffff',-.57);
+  oval(81,20,7,5,'#ffffffea',-.07);
+  oval(29,58,4,5,'#ffffffee');
+  oval(120,127,8,4,'#fffde5',-.61);
+  g.restore();cache.set(kind,face);
+  return face;
+ };
+ const beads=document.getElementById('beads');
+ if(!beads||location.hash==='#play')return;
+ for(const kind of ['night','jade','opal']){
+  const host=kind==='opal'?document.getElementById('ocean'):beads;
+  host.style.setProperty('--'+kind,'url("'+window.pearlFace(kind).toDataURL()+'")');
+ }
+})();
+
 (() => {
  'use strict';
  const $=id=>document.getElementById(id);
@@ -7,10 +59,13 @@
   .map(id=>[id,word('print.'+id),word('story.'+id)]);
  const last=stories.length-1;
  const reduce=matchMedia('(prefers-reduced-motion:reduce)');
- const cinema=location.hash==='#cinema';
- const sample=location.hash==='#pack'||location.hash==='#exhibit';
- let tour=location.hash==='#journey';
- const preview=tour||location.hash==='#growth'||cinema||sample;
+ // Shortcuts for recording and the copy studio are isolated from the live voyage.
+ const local=location.protocol==='file:'||!!window.diveImages;
+ const demo=local?location.hash:'';
+ const cinema=demo==='#cinema',growth=demo==='#growth';
+ const sample=demo==='#pack'||demo==='#exhibit';
+ let tour=demo==='#journey';
+ const preview=tour||growth||cinema||sample||demo==='#medal';
  let seeking=false,holdMedal=false;
  let dive,atlas;
  const shape=$('shape'),arcs=[0,1,2,3].map(i=>$('arc'+i));
@@ -46,6 +101,7 @@
  const pearls=stops.map((d,i)=>{
   const p=shape.getPointAtLength(d);
   const b=document.createElement('button');b.type='button';b.className='pearl';b.dataset.step=i+1;
+  b.style.setProperty('--spark-delay',(.38+i*.108).toFixed(3)+'s');
   const [, ,x,y]=stations[i];
   b.dataset.traceX=p.x;b.dataset.traceY=p.y;
   const link=document.createElementNS('http://www.w3.org/2000/svg','line');
@@ -66,11 +122,12 @@
  });
  let count=0,seen=0,auto=false,finished=false,timer=0,anim=0,dist=0,warning=0;
  const storeKey='lanhai-pearls-v1:'+location.pathname;
- let saved=0;
+ let saved=0,resuming=false;
  try{const n=Number(localStorage.getItem(storeKey));if(Number.isInteger(n)&&n>0&&n<=last)saved=n}catch{}
  function remember(){
-  if(preview||window.blueStudio)return;
-  try{localStorage.setItem(storeKey,String(count))}catch{}
+  if(preview||window.blueStudio||count<=saved)return;
+  saved=count;
+  try{localStorage.setItem(storeKey,String(saved))}catch{}
  }
  const offsets=[[25,22],[69,23],[80,-6],[47,-54],[0,68],[15,80],[-78,47],[-88,14],[53,53],[-10,-73],[87,1],[25,22]];
  let [dx,dy]=offsets[0];
@@ -105,7 +162,7 @@
  }
  function memo(n){
   seen=n; const [id,name,text]=stories[n];
-  $('stamp').src='assets/'+id+(n?'.webp':'.svg');
+  window.journey.photo($('stamp'),'assets/'+id+(n?'.webp':'.svg'));
   $('snap').classList.toggle('landscape',[7,9,10].includes(n));$('stamp').alt=name;
   $('snap').setAttribute('aria-label','放大查看'+name);
   $('chapter').textContent=n?String(n).padStart(2,'0'):word('route.gift');
@@ -119,8 +176,9 @@
   $('total').textContent=String(count).padStart(2,'0');
   $('older').disabled=seen===0;
   $('newer').disabled=seen===last;
-  $('newer').title=seen===count?'点亮下一颗（→）':'下一张（→）';
-  $('newer').setAttribute('aria-label',seen===count?'点亮下一颗':'下一张');
+  const forward=seen===count&&count>=saved&&!tour&&!growth&&!cinema?word('route.find'):'下一张';
+  $('newer').title=forward+'（→）';
+  $('newer').setAttribute('aria-label',forward);
   guides.forEach((g,i)=>{g.style.opacity=count>i+1?0:1});
   pearls.forEach((p,i)=>{
    const [, ,x,y]=stations[i];
@@ -135,16 +193,18 @@
   $('auto').querySelector('span').textContent=auto?word('route.pause'):count===last||saved===last?word('route.replay'):count?word('route.auto'):word('route.begin');
   $('toggleIcon').setAttribute('d',auto?'M8 5v14M16 5v14':'M7 4l12 8-12 8z');
   $('auto').setAttribute('aria-pressed',String(auto));
-  $('gift').hidden=!seen||seen===10||(finished&&seen===last);
+  $('revisitGift').hidden=!seen||seen===10||(finished&&seen===last);
   $('surprise').hidden=!(seen===10||(finished&&seen===last));
   window.renderStamps(count);
   $('jump').hidden=count===last;
-  $('unseal').hidden=auto||count===last||(!count&&saved===last);
   $('openExhibit').hidden=!count&&saved!==last;
   $('visitPal').hidden=!!seen||auto||preview;
-  const resume=saved>0&&(!count||count===saved&&seen===count&&count<last);
+  const resume=saved>0&&(!count||count===saved&&seen===count&&count<last&&resuming);
   $('jump').classList.toggle('resume',resume);
-  $('jump').textContent=resume?(saved===last?word('route.all'):word('route.continue',{n:saved+1})):word('route.jump',{n:count+1});
+  const replaying=count<saved||growth||cinema||tour;
+  $('jump').title=replaying?'':word('route.find');
+  $('jump').textContent=resume?(saved===last?word('route.all'):word('route.continue',{n:saved+1})):
+   word(replaying?'route.back':'route.jump',{n:count+1});
   $('swim').disabled=count===last;
   $('reply').hidden=$('clover').hidden=!finished;
   $('medalButton').hidden=!finished;
@@ -167,20 +227,26 @@
  };
  try{if(localStorage.getItem('lanhai-holiday-v1:'+location.pathname)==='yes')window.foundXmas()}catch{}
  function finish(){
-  if(finished)return;
+  if(finished||holdMedal)return;
   finished=true;pause();window.postcard.bubbles($('clover'));window.unlockMedal();
  }
- function unlock(){
+ function light(){
   if(count>=last)return;
-  if(!count&&saved){window.renderStamps(0,true);saved=0}
-  else if(saved===count)saved=0;
-  count++;memo(count);remember();
+  count++;memo(count);
   if(!dive?.active()&&!$('packDialog')?.open)window.blueSound?.('pearl',{gain:.33,rate:.9+(count%4)*.07});
   if(!dive?.active())window.postcard.bubbles(pearls[count-1]);
   fly(count===last?length:stops[count-1],count===last?1350:790);
-  if(auto&&count<last)timer=setTimeout(unlock,dive?.active()?(count===10?5700:cinema?3650:4350):preview?(count===5?2200:1750):(count===10?5000:3200));
+  if(auto&&count<last)timer=setTimeout(advance,dive?.active()?(count===10?5700:cinema?3650:4350):preview?(count===5?2200:1750):(count===10?5000:3200));
+ }
+ // Replays can cross collected stops. A new stop always waits for a tear,
+ // including when reached with the wheel, the atlas or automatic playback.
+ function advance(){
+  if(seeking||count>=last||$('packDialog')?.open)return;
+  if(count<saved||cinema||growth)light();
+  else findPack();
  }
  function visit(n){
+  if(seeking||$('packDialog')?.open||n<0||n>last)return;
   if(tour){
    pause();
    restore(n);
@@ -195,7 +261,7 @@
    if(!reduce.matches)pearls[count].animate([{scale:1},{scale:1.33},{scale:1}],{duration:470});
    warning=setTimeout(update,2200);return;
   }
-  if(n===count+1)unlock();else memo(n);
+  if(n===count+1)advance();else memo(n);
  }
  function restore(n){
   cancelAnimationFrame(anim);count=n;finished=n===last&&!tour;auto=false;
@@ -204,11 +270,12 @@
   memo(n);
  }
  $('auto').onclick=()=>{
+  if(seeking||$('packDialog')?.open)return;
   tour=false;
   if(auto){pause();return}
   clearTimeout(timer);
-  if(count===last){cancelAnimationFrame(anim);count=0;saved=0;finished=false;window.renderStamps(0,true);position(0,...offsets[0])}
-  auto=true;unlock();
+  if(count===last||(!count&&saved===last)){cancelAnimationFrame(anim);count=0;finished=false;window.renderStamps(0,true);position(0,...offsets[0])}
+  auto=true;advance();
  };
  // A sealed pack is a preview. Advance the shared route only once the
  // front of the newly opened print is on display, never on a cancelled tear.
@@ -221,35 +288,54 @@
   seeking=false;dive?.release();
   $('ocean').classList.remove('seeking');$('ocean').inert=false;
  }
+ function packError(error){
+  console.warn('Could not open pack',error);
+  if($('packDialog')?.open)$('packDialog').close();
+  stopSeeking();update();
+  $('help').textContent=word('pack.unavailable')||'卡包加载失败，请刷新页面后再试';
+  $('help').classList.add('warning');
+  $('loadIssue').hidden=false;
+ }
  function presentPack(index,list=false,origin){
-  window.openPack({
-   stories,index,list,origin,count:()=>Math.max(count,saved),
-   collect(n){
-    if(n!==count+1)return;
-    stopSeeking();holdMedal=n===last;
-    unlock();
-   },
-   exit({action,committed}){
-    if(!committed){stopSeeking();update()}
-    if(holdMedal){
-     holdMedal=false;
-     if(!dive?.active()&&!finished){cancelAnimationFrame(anim);position(length,...offsets[last]);finish()}
+  try{
+   window.openPack({
+    stories,index,list,origin,count:()=>Math.max(count,saved),
+    collect(n){
+     if(list||!seeking||n!==count+1)return;
+     stopSeeking();holdMedal=n===last;resuming=false;
+     light();remember();
+    },
+    exit({action,committed}){
+     if(!list&&committed&&action!=='next'&&action!=='gallery')window.revealStamp?.();
+     if(seeking){stopSeeking();update()}
+     if(holdMedal){
+      holdMedal=false;
+      if(!dive?.active()&&!finished){cancelAnimationFrame(anim);position(length,...offsets[last]);finish()}
+     }
+     if(action==='gallery')showcase();
+     else if(action==='next')advance();
     }
-    if(action==='gallery')showcase();
-    else if(action==='next')findPack();
-   }
-  });
+   });
+  }catch(error){packError(error)}
  }
  function findPack(instant=false){
-  if(seeking||count>=last)return;
+  if(seeking||count>=last||$('packDialog')?.open)return;
   pause();
   const n=count+1;
   seeking=true;$('ocean').classList.add('seeking');$('ocean').inert=true;
-  if(!dive?.collectAt(n,r=>presentPack(n,false,instant?null:r),instant))presentPack(n);
+  window.journey.warm(n);
+  try{
+   if(!dive?.collectAt(n,r=>presentPack(n,false,instant?null:r),instant))presentPack(n);
+  }catch(error){packError(error)}
  }
- $('unseal').onclick=()=>findPack();
  $('openExhibit').onclick=showcase;
- $('gift').onclick=()=>visit(0);
+ const museum=document.createElement('button');
+ museum.id='miniOpen';museum.type='button';
+ museum.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5v10l-10 5-10-5V7Z M2 7l10 5 10-5 M12 12v10"/></svg>';
+ museum.append(word('museum.link')||'微景馆');
+ museum.onclick=()=>window.inspectMiniature(seen);
+ if(window.inspectMiniature)$('words').append(museum);
+ $('revisitGift').onclick=()=>visit(0);
  function turnBy(delta){
   const target=seen+delta;
   if(target>=0&&target<=last)visit(target);
@@ -305,7 +391,7 @@
  window.addEventListener('load',config);document.addEventListener('DOMContentLoaded',config);
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&auto)pause()});
  document.addEventListener('keydown',e=>{
-  if(seeking||e.altKey||e.metaKey||e.ctrlKey||e.defaultPrevented||document.querySelector('dialog[open]'))return;
+  if(seeking||e.repeat||e.altKey||e.metaKey||e.ctrlKey||e.defaultPrevented||document.querySelector('dialog[open]'))return;
   if(e.key==='ArrowLeft'&&seen){visit(seen-1);e.preventDefault()}
   if(e.key==='ArrowRight'){if(seen<last)visit(seen+1);else if(finished)$('reply').click();e.preventDefault()}
  });
@@ -313,7 +399,7 @@
   names:window.places.map(p=>p.name),images:window.places.map(p=>p.image),go:visit,pause
  });
  dive=window.createDive?.({stories,turn:turnBy,pause,inspecting:()=>tour,refresh:()=>{
-  if(!tour&&count===last&&!finished)finish();else update();
+  if(!tour&&count===last&&!finished&&!holdMedal)finish();else update();
  },complete:finish});
  // Resume at the actual pearl, so a swipe or a tap cannot reset a half-full strip.
  if(preview||window.blueStudio)saved=0;
@@ -323,24 +409,24 @@
   restore(stop);
   return;
  }
- // The standalone first meeting hands over the first pearl on the public gift link.
- if(location.hash==='#gift'&&new URLSearchParams(location.search).get('from')==='first-light'
-    &&!window.blueStudio&&typeof window.openCheki!=='function'){
-  restore(saved||1);
-  if(!saved)remember();
-  return;
- }
- if(saved>0&&saved<last&&!['#return','#medal'].includes(location.hash))restore(saved);
- else {position(0,...offsets[0]);memo(0)}
- if(tour){
+ // #gift is a route marker. Keep it off DOM ids to avoid scrolling to a control on arrival.
+ const handoff=location.hash==='#gift'&&new URLSearchParams(location.search).get('from')==='first-light'
+    &&!window.blueStudio&&typeof window.openCheki!=='function';
+ if(saved&&(saved<last||handoff||location.hash==='#return')){
+  resuming=true;restore(saved);
+ }else {position(0,...offsets[0]);memo(0)}
+ if(location.hash==='#miniatures'&&window.inspectMiniature){
+  window.inspectMiniature(0);
+ }else if(handoff&&!saved){
+  findPack();
+ }else if(tour){
   $('atlasBtn').click();
  }else if(sample){
-  if(location.hash==='#exhibit'){restore(last);showcase()}
+  if(demo==='#exhibit'){restore(last);showcase()}
   else findPack(true)
- }else if(preview){
+ }else if(demo==='#medal'){
+  restore(last);$('medalButton').click();
+ }else if(cinema||growth){
   if(!reduce.matches)timer=setTimeout(()=>$('auto').click(),cinema?1800:850);
- }else if(location.hash==='#return'||location.hash==='#medal'){
-  restore(last);
-  if(location.hash==='#medal')$('medalButton').click();
- }else if(saved===last)window.renderStamps(saved,true);
+ }else if(!count&&saved===last)window.renderStamps(saved,true);
 })();

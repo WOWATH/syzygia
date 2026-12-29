@@ -32,7 +32,7 @@
   set('#headline','scene.gift');
   set('#openExhibit','global.gallery');
   set('#visitPal','route.play');
-  set('#gift','route.again','lastChild');
+  set('#revisitGift, #gift','route.again','lastChild');
   set('#unseal','route.find','lastChild');
   set('#reply','route.read','firstChild');
   set('#surpriseText','route.holiday');

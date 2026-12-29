@@ -16,7 +16,7 @@
    </div>
    <div class="pkStage">
     <div class="pkSun" aria-hidden="true"></div>
-    <div class="pkShelf" aria-hidden="true"><i></i><i></i></div>
+    <div class="pkShelf" aria-hidden="true"><i></i><i></i><span class="pkPearls"></span></div>
     <div class="pkBurst" aria-hidden="true"></div>
     <div class="pkDeck">
      <button type="button" id="packPrint" tabindex="-1">
@@ -33,7 +33,7 @@
     </button>
    </div>
    <div class="pkBottom">
-    <div class="pkSealed"><div class="pkHint">${window.blueText.html('pack.hint')}</div>
+    <div class="pkSealed"><div class="pkHint" role="status">${window.blueText.html('pack.hint')}</div>
      <button type="button" id="packTear" class="pkPrimary">${window.blueText.html('pack.tear')} <span>✧</span></button>
     </div>
     <div class="pkOpen" hidden>
@@ -61,6 +61,48 @@
  const state=()=>dialog.dataset.phase;
  let opt,index,phaseTime,frame=0,committed=false,drag=null,tiltDrag=null,turned=false,ignoreClick=false;
  let tear=0,sign=1,startAt=0,from=0;
+ let ticket=0,ready=false,waiting=false,failed=false;
+ const hint=q('.pkHint'),button=q('#packTear');
+ const tearLabel=button.innerHTML;
+ // Prepare both faces in detached images. Nothing from a cancelled or
+ // superseded pack is allowed to finish the current tear.
+ function prepare(sealed){
+  const id=++ticket;
+  ready=waiting=failed=false;
+  const [key,title]=opt.stories[index];
+  const art=key==='cake'?'medal':key;
+  hint.textContent=window.blueText('pack.hint');
+  button.innerHTML=tearLabel;
+  dialog.setAttribute('aria-busy','true');
+  window.journey.image('assets/wrapper.svg','high').then(img=>{
+   if(id!==ticket||!img)return;
+   for(const el of [q('.pkSeal'),q('.pkSleeve')])el.style.backgroundImage='url("'+img.src+'")';
+  });
+  Promise.all(['assets/'+key+'.webp','assets/'+art+'.svg'].map(src=>window.journey.image(src,'high'))).then(([front,back])=>{
+   if(id!==ticket||!dialog.open||state()!=='sealed')return;
+   dialog.removeAttribute('aria-busy');
+   if(!front||!back){
+    waiting=false;failed=true;drag=null;peel(0,1);
+    hint.textContent=window.blueText('pack.failed')||'照片还没加载好，卡包已保留';
+    button.textContent=window.blueText('pack.retry')||'重新加载';
+    button.disabled=false;
+    return;
+   }
+   for(const [img,selector,alt] of [[front,'.pkFront img',title],[back,'.pkBack img',title+' · 纪念插画']]){
+    img.alt=alt;img.draggable=false;
+    q(selector).replaceWith(img);
+   }
+   ready=true;
+   if(!sealed){showCard();return}
+   if(waiting){waiting=false;open()}
+  });
+  if(!sealed)pending();
+ }
+ function pending(){
+  waiting=true;drag=null;
+  button.disabled=true;
+  hint.textContent=window.blueText('pack.loading')||'正在取回这张拍立得…';
+ }
  const set=(el,key,v)=>el.style.setProperty('--'+key,v);
  const pc=v=>(v*100).toFixed(2)+'%';
  const ease=x=>1-(1-x)**3;
@@ -105,7 +147,7 @@
   }
  }
  foil.addEventListener('pointerdown',e=>{
-  if(e.button!==0||!e.isPrimary||state()!=='sealed')return;
+  if(e.button!==0||!e.isPrimary||waiting||failed||state()!=='sealed')return;
   cancelAnimationFrame(frame);ignoreClick=false;
   drag={x:e.clientX,id:e.pointerId,width:foil.offsetWidth,moved:false};
   foil.setPointerCapture(e.pointerId);
@@ -124,8 +166,10 @@
  q('#packTear').onclick=open;
 
  function open(){
-  if(state()!=='sealed')return;
+  if(!dialog.open||waiting||state()!=='sealed')return;
   cancelAnimationFrame(frame);
+  if(failed){prepare(true);pending();return}
+  if(!ready){pending();return}
   phase('opening');drag=null;ignoreClick=false;
   window.blueSound?.('tear',{gain:.48,group:'pack'});
   from=tear;phaseTime=performance.now();startAt=420*(1-from);
@@ -165,8 +209,9 @@
   frame=requestAnimationFrame(draw);
  }
  function showCard(){
+  if(!ready||!dialog.open||!['opening','sealed'].includes(state()))return;
   cancelAnimationFrame(frame);phase('shown');
-  if(!committed){committed=true;opt.collect(index)}
+  deck.removeAttribute('aria-hidden');
   const [,title,desc]=opt.stories[index];
   q('.pkKicker span').textContent=window.blueText('pack.opened',{place:window.places[index].name,n:fmt(index),total:11});
   q('#packTitle').textContent=title;
@@ -175,6 +220,15 @@
   card.tabIndex=0;foil.hidden=true;
   deck.style.opacity='1';deck.style.transform='';
   set(dialog,'flare','0');
+  const fresh=!committed;
+  if(fresh){committed=true;opt.collect(index)}
+  const total=opt.count();
+  q('.pkPearls').replaceChildren(...opt.stories.slice(1).map((_,i)=>{
+   const bead=document.createElement('span');
+   if(i<total)bead.className='lit';
+   if(fresh&&i===index-1)bead.classList.add('new');
+   return bead;
+  }));
   q('#packNext').hidden=opt.count()>=11;
   q('#packKeep').textContent=opt.list?window.blueText('pack.return'):opt.count()===11?
     window.blueText('pack.finish'):window.blueText('pack.keep');
@@ -219,12 +273,14 @@
  q('#packReplay').onclick=()=>present(true);
  function leave(action){
   if(!dialog.open)return;
+  ++ticket;
   cancelAnimationFrame(frame);drag=null;tiltDrag=null;
   dialog.close();opt.exit({action,index,committed});
  }
  q('#packGallery').onclick=()=>leave('gallery');
  q('#packClose').onclick=()=>leave('close');
  q('#packKeep').onclick=()=>{
+  if(state()!=='shown')return;
   if(opt.list)return leave('gallery');
   if(opt.count()===11)return leave('keep');
   if(reduced.matches)return leave('gallery');
@@ -238,16 +294,16 @@
   ],{duration:580,easing:'cubic-bezier(.35,.04,.2,1)',fill:'both'});
   file.onfinish=()=>{if(dialog.open&&state()==='stored')leave('gallery')};
  };
- q('#packNext').onclick=()=>leave('next');
+ q('#packNext').onclick=()=>{if(state()==='shown'&&committed)leave('next')};
  dialog.oncancel=e=>{e.preventDefault();leave('close')};
  dialog.onkeydown=e=>{
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-   if(state()==='shown')flip();else open();
+   if(!e.repeat&&state()==='shown')flip();
    e.preventDefault();
   }
  };
  function present(sealed){
-  const [key,title]=opt.stories[index];
+  const [key]=opt.stories[index];
   cancelAnimationFrame(frame);
   phase('sealed');drag=tiltDrag=null;ignoreClick=turned=false;
   dialog.classList.remove('ripped','sparkling');card.classList.remove('turned');
@@ -261,8 +317,9 @@
   q('.pkKicker span').textContent=window.blueText('pack.kicker',{name});
   q('.pkSerial').textContent=window.blueText('pack.serial',{n:fmt(index),total:11});
   q('.pkEdition').textContent=window.blueText('pack.edition',{name,n:fmt(index),total:11});
-  q('.pkFront img').src='assets/'+key+'.webp';q('.pkFront img').alt=title;
-  q('.pkBack img').src='assets/'+key+'.svg';q('.pkBack img').alt=title+' · 纪念插画';
+  deck.setAttribute('aria-hidden','true');
+  q('#packCopy').textContent='';
+  for(const img of dialog.querySelectorAll('.pkDeck img')){img.removeAttribute('src');img.alt=''}
   card.tabIndex=-1;card.setAttribute('aria-label','翻到画切背面');
   q('#packFlip').textContent=window.blueText('pack.flipBack');q('#packZoom').textContent=window.blueText('pack.zoom');
   q('.pkOpen').hidden=true;q('.pkSealed').hidden=false;
@@ -273,7 +330,8 @@
   }
   peel(0,1);tilt();
   if(!dialog.open)dialog.showModal();
-  if(!sealed){showCard();return}
+  prepare(sealed);
+  if(!sealed)return;
   focus(foil);
   if(!reduced.matches){
    const r=foil.getBoundingClientRect(),origin=opt.origin;

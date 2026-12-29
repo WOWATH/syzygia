@@ -7,21 +7,89 @@
  ocean.prepend(root);
  const reduce=matchMedia('(prefers-reduced-motion:reduce)');
  const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
- const cached=new Set([0]);
- function warm(n){
-  if(!places[n]||cached.has(n))return;
-  cached.add(n);
-  const img=new Image();
-  img.decoding='async';
-  img.src=places[n].image;
+ // Decode the requested image before replacing a painted layer. Failed
+ // requests never become cache hits, and stale loads cannot change a new stop.
+ const cached=new Map(),requested=new WeakMap();
+ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ function read(src,priority='auto'){
+  return new Promise(resolve=>{
+   const img=new Image();
+   img.decoding='async';img.fetchPriority=priority;
+   let done=false;
+   const finish=ok=>{
+    if(done)return;
+    done=true;
+    clearTimeout(timer);
+    img.onload=img.onerror=null;
+    if(!ok)img.removeAttribute('src');
+    resolve(ok?img:null);
+   };
+   const timer=setTimeout(()=>finish(false),9000);
+   img.onerror=()=>finish(false);
+   img.onload=async()=>{
+    try{await img.decode?.();finish(img.naturalWidth>0)}
+    catch{finish(false)}
+   };
+   img.src=src;
+  });
  }
- function dress(el,n){
-  const p=places[n];
-  el.style.setProperty('--place-image','url("'+p.image+'")');
-  el.style.setProperty('--place-x',p.x+'%');
-  el.style.setProperty('--place-y',p.y+'%');
-  el.style.setProperty('--place-light',p.color);
+ async function image(src,priority='auto'){
+  const first=await read(src,priority);
+  if(first)return first;
+  await wait(320);
+  return read(src+(location.protocol==='file:'?'':'?retry='+Date.now()),priority);
  }
+ function photo(el,src){
+  const token={};
+  requested.set(el,token);
+  el.onerror=()=>{
+   el.onerror=null;
+   image(src).then(img=>{
+    if(requested.get(el)!==token)return;
+    if(img)el.src=img.src;
+    else el.dataset.retry=src;
+   });
+  };
+  delete el.dataset.retry;
+  el.src=src;
+ }
+ function warm(n,priority='low'){
+  if(!places[n])return;
+  if(!cached.has(n)){
+   cached.set(n,image(places[n].image,priority).then(img=>{
+    if(!img)cached.delete(n);
+    return img;
+   }));
+  }
+  return cached.get(n);
+ }
+ const targets=new Map();
+ function dress(el,n,attempt=0){
+  const p=places[n],ticket={n};
+  targets.set(el,ticket);
+  delete el.dataset.retryPlace;
+  warm(n,'high').then(img=>{
+   if(targets.get(el)!==ticket)return;
+   if(!img){
+    el.dataset.retryPlace=n;
+    if(attempt<2)setTimeout(()=>{
+     if(targets.get(el)===ticket&&el.isConnected&&el.getClientRects().length) dress(el,n,attempt+1);
+    },attempt?12000:2600);
+    return;
+   }
+   delete el.dataset.retryPlace;
+   el.style.setProperty('--place-image','url("'+img.src+'")');
+   el.style.setProperty('--place-x',p.x+'%');
+   el.style.setProperty('--place-y',p.y+'%');
+   el.style.setProperty('--place-light',p.color);
+  });
+ }
+ function retry(){
+  for(const [el,{n}] of targets)if(el.hasAttribute('data-retry-place'))dress(el,n);
+  for(const el of document.querySelectorAll('img[data-retry]'))photo(el,el.dataset.retry);
+ }
+ window.addEventListener('online',retry);
+ window.addEventListener('pageshow',retry);
  const layers=[0,1].map(()=>{
   const sheet=document.createElement('div');
   root.append(sheet);
@@ -88,6 +156,6 @@
   layer(n+1,true,n?next:1,u-1,lens);
   root.style.setProperty('--crossing',(.17*Math.sin(Math.PI*u)**2).toFixed(3));
  }
- window.journey={render,dress,warm};
+ window.journey={render,dress,warm,image,photo};
  warm(1);warm(2);
 })();

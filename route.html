@@ -9,32 +9,56 @@
 <meta name="description" content="沿着十一张拍立得的时间顺序，点亮十一颗珍珠。小海豚会把初见时那枚棕色爪印，送到第八张照片的右下角。">
 <title>深海回游 · 给蓝海的回信</title>
 <link rel="icon" href="assets/gift.svg" type="image/svg+xml">
-<link rel="stylesheet" href="route.css?v=6">
+<script>
+ // This notice must also work when the route script itself never arrives.
+ (() => {
+  if(location.hash==='#play')return;
+  let broken=false;
+  const warn=()=>{
+   const button=document.getElementById('loadIssue');
+   if(button)button.hidden=false;
+   else document.addEventListener('DOMContentLoaded',()=>{if(broken)warn()},{once:true});
+  };
+  addEventListener('error',event=>{
+   const el=event.target;
+   if(el.tagName==='SCRIPT'||el.rel==='stylesheet'){broken=true;warn()}
+  },true);
+  const slow=setTimeout(warn,12000);
+  document.addEventListener('DOMContentLoaded',()=>{
+   clearTimeout(slow);
+   const trigger=document.getElementById('jump');
+   if(broken||!window.openPack||!trigger?.onclick)warn();
+   else document.getElementById('loadIssue').hidden=true;
+  });
+ })();
+</script>
+<link rel="stylesheet" href="route.css?v=15">
 <link rel="stylesheet" href="postcard.css?v=4">
-<link rel="stylesheet" href="christmas.css"><link rel="stylesheet" href="stamps.css?v=6">
-<script defer src="copy.js"></script>
+<link rel="stylesheet" href="christmas.css"><link rel="stylesheet" href="stamps.css?v=14">
+<script defer src="copy.js?v=15"></script>
 <script defer src="postcard.js?v=3"></script>
 <script defer src="stamps.js?v=6"></script><script defer src="christmas.js"></script>
-<link rel="stylesheet" href="dive.css?v=3">
+<link rel="stylesheet" href="dive.css?v=15">
 <link rel="stylesheet" href="exhibit.css?v=1">
-<link rel="stylesheet" href="pack.css?v=1">
+<link rel="stylesheet" href="pack.css?v=14">
 <link rel="stylesheet" href="atlas.css">
-<link rel="stylesheet" href="journey.css?v=2">
+<link rel="stylesheet" href="journey.css?v=12">
 <link rel="stylesheet" href="pal.css">
 <script defer src="places.js"></script>
-<script defer src="journey.js?v=2"></script>
-<script defer src="atlas.js"></script>
-<script defer src="exhibit.js?v=1"></script>
-<script defer src="pack.js?v=2"></script>
-<script defer src="assets/dive.js?v=6"></script>
-<script defer src="route.js?v=11"></script>
-<script defer src="keepsake.js?v=6"></script>
+<script defer src="journey.js?v=12"></script>
+<script defer src="atlas.js?v=12"></script>
+<script defer src="exhibit.js?v=12"></script>
+<script defer src="pack.js?v=12"></script>
+<script defer src="assets/dive.js?v=14"></script>
+<script defer src="route.js?v=15"></script>
+<script defer src="keepsake.js?v=7"></script>
 <link rel="stylesheet" href="sound.css">
 <script defer src="sound.js"></script>
 <link rel="stylesheet" href="music.css">
 <script defer src="music.js"></script>
 </head>
 <body>
+<button id="loadIssue" type="button" hidden onclick="location.reload()" style="position:fixed;z-index:10000;left:50%;top:42%;transform:translateX(-50%);padding:14px 22px;font-size:15px;color:#fff7dc;background:#0a3054;border:1px solid #eed192;border-radius:22px;white-space:nowrap">页面加载不完整，点此重试</button>
 <main id="ocean">
 <div id="depth" aria-hidden="true"><canvas></canvas></div>
 <div id="plankton" aria-hidden="true"></div>
@@ -186,10 +210,9 @@
  <a id="visitPal" href="route.html?pal#play" hidden>陪海豚玩 ♡</a></div>
 </section>
 <div id="actions">
- <button type="button" id="gift" hidden><svg viewBox="0 0 24 24"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C2 10 4 1 8 4Q11 5 12 9C22 10 20 1 16 4Q13 5 12 9Z"/></svg>回看礼物</button>
+ <button type="button" id="revisitGift" hidden><svg viewBox="0 0 24 24"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C2 10 4 1 8 4Q11 5 12 9C22 10 20 1 16 4Q13 5 12 9Z"/></svg>回看礼物</button>
  <button type="button" id="surprise" hidden><span aria-hidden="true">❄</span><span id="surpriseText">抽圣诞贺卡</span></button>
- <button type="button" id="unseal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16v20H4zM4 5h16M4 19h16M12 8q0 4-5 4 5 0 5 4 0-4 5-4-5 0-5-4Z"/></svg>寻珠开包</button>
- <button type="button" id="jump">点亮第 1 颗 <span>→</span></button>
+ <button type="button" id="jump">拆第 1 个卡包 <span>→</span></button>
  <button type="button" id="reply" hidden>拆开回信 <span>✧</span></button>
 </div>
 </main>

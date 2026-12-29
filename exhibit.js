@@ -50,7 +50,7 @@
       card.dataset.index = index;
       card.setAttribute('aria-label', '查看第' + index + '张，' + story[1]);
       card.classList.toggle('exWide', wide);
-      image.src = 'assets/' + story[0] + '.webp';
+      window.journey.photo(image, 'assets/' + story[0] + '.webp');
     } else {
       image.src = 'assets/dolphin.svg';
     }

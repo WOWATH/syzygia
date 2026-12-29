@@ -263,6 +263,15 @@
     document.addEventListener('touchstart',stopReveal,{capture:true,passive:true});
     document.addEventListener('visibilitychange',()=>{if(document.hidden)stopReveal()});
   }
+  // A pack can cover the strip for the entire animation. Replay only
+  // the visible ink stroke on return, without awarding another stamp.
+  window.revealStamp = () => {
+    if(!count||reduced.matches)return;
+    growing?.cancel();
+    advance(count-1,count,false);
+    const fresh=mini[count-1];
+    for(const effect of fresh.getAnimations())effect.currentTime=0;
+  };
   window.renderStamps = render;
   window.showStamps = open;
   render(0);

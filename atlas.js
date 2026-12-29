@@ -89,6 +89,7 @@
       });
     }
     window.addEventListener('resize', fit);
+    document.fonts?.ready.then(fit);
     new MutationObserver(fit).observe(title,{childList:true});
 
     function populate() {
@@ -103,7 +104,9 @@
             <span class="atMark" aria-hidden="true"></span>
           </span>
           <span class="atCaption"><span class="atNumber"></span><span class="atName"></span></span>`;
-        card.querySelector('img').src = images[i];
+        const thumbnail = card.querySelector('img');
+        thumbnail.loading = 'lazy';
+        window.journey.photo(thumbnail, images[i]);
         card.querySelector('.atNumber').textContent = i ? String(i).padStart(2,'0') : window.blueText('atlas.start');
         card.querySelector('.atName').textContent = name;
         li.append(card);

@@ -112,10 +112,8 @@
       const halo=c.createRadialGradient(x,y,16,x,y,55);
       halo.addColorStop(0,'#ffdf78d6');halo.addColorStop(1,'#ffda6b00');circle(x,y,55,halo);
       c.lineWidth=1.6;c.strokeStyle='#fff6bec9';c.beginPath();c.arc(x,y,32,0,Math.PI*2);c.stroke();
-      const pearl=c.createRadialGradient(x-6,y-9,0,x,y,26);
-      pearl.addColorStop(0,'#ffffff');pearl.addColorStop(.66,'#fff4cc');pearl.addColorStop(1,'#ffba57');
-      circle(x,y,25.8,'#fff8cd');circle(x,y,24,pearl);
-      c.fillStyle='#533416';c.font='bold 29px Georgia,serif';c.fillText(p.dataset.step,x,y,39);
+      c.drawImage(window.pearlFace('opal'),x-27,y-27,54,54);
+      c.fillStyle='#513951';c.font='bold 25px Georgia,serif';c.fillText(p.dataset.step,x,y,39);
     }
     function instant(img,x,y,tilt,isPink){
       c.save();c.translate(x,y);c.rotate(tilt);

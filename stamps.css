@@ -167,7 +167,7 @@
   content:"";position:absolute;top:50%;right:0;transform:translate(50%,-50%);
   width:calc(var(--ink-height) + 3px);aspect-ratio:1;
   border-radius:50%;border:1px solid #d19758;
-  background:radial-gradient(circle at 36% 26%,white 10%,#fff4c1 42%,#ffc657 77%);
+  background:var(--opal,radial-gradient(circle at 36% 26%,white 10%,#fff4c1 42%,#ffc657 77%)) center/cover;
   box-shadow:0 0 6px 1px #ffec89,0 1px 3px #8624224a
 }
 .stFlag{
@@ -278,6 +278,12 @@
   #giftMount #stampStrip .stCount{display:none}
   #ocean #field{width:min(100%,max(180px,54dvh))}
   #stampStrip .stFloat{font-size:12px;padding:3px 7px}
+}
+@media (min-width:470px) and (min-aspect-ratio:11/10) and (max-height:319px){
+  #ocean:not(.immersive) #field{width:min(100%,51dvh)}
+}
+@media (aspect-ratio < 11/10) and (max-height:567px){
+  #ocean:not(.immersive) #field{width:min(92%,34dvh,(100dvh - 328px)*.87)}
 }
 /* A keepsake hung over the sea, with the eleven points of light around it. */
 #award{
